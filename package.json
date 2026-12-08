@@ -1,0 +1,20 @@
+{
+  "name": "resume-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "version": "1.0.0",
+  "description": "Resume Studio: job-tailored, ATS-ready resumes built only from the candidate's real experience.",
+  "scripts": {
+    "build": "python scripts/build.py",
+    "check": "python scripts/check.py",
+    "og": "python scripts/make_og.py",
+    "dev": "vercel dev",
+    "deploy": "bash scripts/deploy.sh"
+  }
+}

@@ -1,0 +1,7 @@
+src
+scripts
+docs
+design
+node_modules
+.env
+.env.local

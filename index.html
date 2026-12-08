@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Studio: tailored, ATS-ready resumes built only from your real experience</title>
+<meta name="description" content="Paste a job posting and your resume. Resume Studio decodes the job, scores your resume like an ATS, and rewrites it in the employer's language without inventing anything. Free, no sign-up, PDF and Word downloads.">
+<meta name="theme-color" content="#f4eddd">
+<meta property="og:type" content="website"><meta property="og:title" content="Resume Studio: get your resume past the software and in front of a person">
+<meta property="og:description" content="Decode the job, score your resume against it, and rebuild it with nothing invented. Free, no sign-up.">
+<meta property="og:url" content="https://getresumestudio.com/"><meta property="og:site_name" content="Resume Studio"><meta property="og:image" content="https://getresumestudio.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Resume Studio: a resume marked up against a job posting, with a match score of 78"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://getresumestudio.com/og.png"><link rel="canonical" href="https://getresumestudio.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1f24'/%3E%3Crect x='9' y='6' width='14' height='20' rx='2' fill='%23fff'/%3E%3Crect x='11.5' y='10' width='9' height='2' rx='1' fill='%231b1f24'/%3E%3Crect x='11' y='14' width='10' height='3.4' rx='1' fill='%23ffe14a'/%3E%3Crect x='11.5' y='19.5' width='6' height='2' rx='1' fill='%231b1f24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Resume Studio","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"ATS resume builder and reviewer that tailors your resume to a job posting using only your real experience."}</script>
+<style>
+/* VOICE: a friendly recruiter's desk in daylight: warm, clear, honest.
+   IDEA: a resume being marked up: highlighter on what matches the job, red pen where a fact is missing, all in a manila folder.
+   PICTURE: the sheet with highlighter swipes, a red-pen circle, a clipped job posting and a sticky-note score.
+   COLOUR and TYPE: manila #f4eddd, paper white, ink #1b1f24, highlighter #ffe14a, red pen #d7263d, sage #2f7d4f; Schibsted Grotesk + Inter.
+   LAYOUT: light bands alternating paper/manila; hero text left, desk scene right; steps as a filled-in form; templates as real thumbnails. */
+:root{color-scheme:light;--paper:#fff;--manila:#f4eddd;--manila2:#ebe1c9;--ink:#1b1f24;--mut:#5b6068;--line:#e3dac6;--hl:#ffe14a;--hl2:#ffd60a;--red:#d7263d;--sage:#2f7d4f;--sky:#dbe8f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;margin:0;line-height:1.06;text-wrap:balance;letter-spacing:-.015em}
+h1{font-weight:800}h2{font-weight:800;font-size:clamp(30px,4vw,46px)}h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(60px,8vw,112px)}.manila{background:var(--manila)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn.hl{background:var(--hl);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}.btn.hl:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost:hover{background:#0000000a}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.kicker{display:inline-block;font:600 15px Inter;margin-bottom:14px;background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 2px}
+.sub{color:var(--mut);font-size:18px;margin-top:16px;max-width:40em}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:800 20px "Schibsted Grotesk",sans-serif;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:500}.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--ink)}
+.nav .btn{min-height:44px;font-size:15px;padding:0 18px}
+/* hero */
+.hero{background:var(--manila);padding-block:clamp(44px,6vw,88px) clamp(60px,7vw,104px);position:relative}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,#00000008)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(36px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,66px)}
+.lede{font-size:19px;color:#3d4249;margin:22px 0 30px;max-width:33em}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.trust{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px;color:#3d4249}
+.trust span{display:inline-flex;align-items:center;gap:7px}.trust svg{color:var(--sage)}
+/* desk scene */
+.desk{position:relative;min-height:540px}
+.folder{position:absolute;inset:26px 0 0 6%;background:var(--manila2);border-radius:14px 14px 18px 18px;box-shadow:inset 0 -2px 0 #0000000d}
+.folder::before{content:"";position:absolute;top:-22px;left:8%;width:34%;height:30px;background:var(--manila2);border-radius:10px 10px 0 0}
+.sheet{position:absolute;left:12%;right:7%;top:6px;bottom:28px;background:#fff;color:#111;border-radius:6px;padding:34px 36px;box-shadow:0 1px 2px #0000001a,0 20px 40px -18px #4a3b1a55;font:12.4px/1.5 "Times New Roman",Times,serif;transform:rotate(-1.4deg)}
+.sheet .nm{font:700 21px "Times New Roman",serif;text-align:center;letter-spacing:.02em}.sheet .ct{text-align:center;font-size:11px;color:#333;margin-bottom:4px}
+.sheet .hd{font-weight:700;font-size:12px;text-decoration:underline;text-underline-offset:2px;margin:13px 0 5px}
+.sheet .rl{display:flex;justify-content:space-between;font-weight:700}.sheet .rl i{font-weight:400}
+.sheet ul{margin:4px 0 0;padding-left:16px}.sheet li{margin:3px 0}
+.sheet .m{background:linear-gradient(100deg,transparent 2%,#ffe14acc 4%,#ffe14acc 96%,transparent 98%) no-repeat 0 0/0 100%;padding:0 2px;border-radius:2px;animation:sweep .55s ease-out forwards}.sheet li:nth-child(1) .m{animation-delay:.5s}.sheet li:nth-child(2) .m{animation-delay:.8s}.sheet li:nth-child(3) .m{animation-delay:1.1s}@keyframes sweep{to{background-size:100% 100%}}.sheet .gap path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s 1.5s ease-in-out forwards}@keyframes draw{to{stroke-dashoffset:0}}.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.sheet .gap{position:relative;color:var(--red);font-weight:700;white-space:nowrap}
+.sheet .gap svg{position:absolute;inset:-7px -9px;width:calc(100% + 18px);height:calc(100% + 14px);overflow:visible}
+.sheet .ln{height:7px;background:#eef0f2;border-radius:4px;margin:7px 0}
+.posting{position:absolute;right:-3%;top:316px;width:212px;background:#fff;border-radius:10px;padding:16px 16px 14px;box-shadow:0 14px 30px -14px #4a3b1a66;transform:rotate(2.2deg);font-size:13.5px}
+.posting .clip{position:absolute;top:-16px;left:22px;width:20px;height:40px;color:#8a8f98}
+.posting b{display:block;font:700 14px "Schibsted Grotesk";margin-bottom:6px}
+.posting li{list-style:none;margin:4px 0;display:flex;gap:7px;align-items:center}.posting ul{margin:0;padding:0}
+.ok{color:var(--sage);font-weight:700}.no{color:var(--red);font-weight:700}
+.sticky{position:absolute;left:0;bottom:6px;width:178px;background:#fff6a8;padding:16px 16px 14px;box-shadow:0 14px 28px -14px #4a3b1a77;transform:rotate(-3deg);font-size:13.5px;border-radius:2px 2px 10px 2px}
+.sticky strong{display:block;font:800 44px/1 "Schibsted Grotesk"}.sticky small{color:#5b5420}
+.note{position:absolute;right:30%;bottom:-14px;max-width:230px;background:#fff;border:1.5px solid var(--red);color:#7a1020;border-radius:10px;padding:10px 13px;font-size:13.5px;box-shadow:0 12px 24px -14px #0005;transform:rotate(1deg)}
+.ex{position:absolute;right:7%;top:-20px;font-size:12.5px;color:#7b7462}
+/* sources strip */
+.sources{border-bottom:1px solid var(--line);background:#fff}
+.sources .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center;padding-block:22px;font-size:15px;color:var(--mut)}
+.sources b{color:var(--ink);font-weight:600}
+/* steps as a form */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:8%;right:8%;border-top:2px dashed #cdbf9f}
+.step{position:relative}
+.dot{width:54px;height:54px;border-radius:50%;background:var(--hl);border:2px solid var(--ink);display:grid;place-items:center;font:800 22px "Schibsted Grotesk";margin-bottom:20px;position:relative}
+.step p{color:var(--mut);margin-top:8px;font-size:16px}
+.mini{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;line-height:1.5;box-shadow:0 8px 20px -16px #4a3b1a66}
+.mini table{width:100%;border-collapse:collapse}.mini td{padding:3px 0;vertical-align:top}.mini td:first-child{font-weight:600;width:40%}
+.bubble{background:#f6f1e4;border-radius:12px 12px 12px 3px;padding:9px 12px}
+/* templates */
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
+.tpl{background:var(--manila);border-radius:16px;padding:22px 22px 18px;border:1px solid var(--line)}
+.thumb{background:#fff;aspect-ratio:8.5/11;border-radius:4px;padding:16px 18px;box-shadow:0 12px 26px -16px #4a3b1a77;font-size:6.6px;line-height:1.45;color:#222;overflow:hidden}
+.thumb .n{font-size:12px;font-weight:700;text-align:center}.thumb .c{text-align:center;font-size:5.6px;color:#555;margin-bottom:5px}
+.thumb .h{font-weight:700;font-size:7px;margin:7px 0 3px}.thumb .l{height:3.5px;background:#e7e9ec;border-radius:2px;margin:3px 0}.thumb .l.s{width:70%}
+.thumb .r{display:flex;justify-content:space-between;font-weight:700}
+.t1{font-family:"Times New Roman",serif}.t1 .n{text-transform:uppercase}.t1 .h{text-decoration:underline}
+.t2{font-family:Arial,sans-serif}.t2 .h{border-bottom:.8px solid #111;text-transform:uppercase}
+.t3{font-family:Georgia,serif}.t3 .h{border-bottom:.8px solid #111;text-transform:uppercase}.t3 .n{font-style:italic}
+.tpl h3{margin-top:16px;font-size:18px}.tpl p{color:var(--mut);font-size:15px;margin-top:4px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;background:var(--hl);padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--manila);display:grid;place-items:center;margin-bottom:16px}.ic svg{width:24px;height:24px}
+.feat p{color:var(--mut);margin-top:8px;font-size:16px}
+/* truth */
+.truth .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.rules{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.rules li{display:flex;gap:12px;align-items:flex-start}.rules svg{flex:none;margin-top:3px;color:var(--red)}
+.pad{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 20px 40px -26px #4a3b1a88;border:1px solid var(--line);display:grid;gap:18px}
+.pad small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:5px}
+.pad .was{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#4a4f57}
+.pad .now .m{background:linear-gradient(transparent 55%,#ffe14a 55%)}.pad .ph{color:var(--red);font-weight:700}
+.pad .never{border-top:1px dashed var(--line);padding-top:16px;color:#7a1020}
+/* ats */
+.ats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0;padding:0;list-style:none}
+.checks li{padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;gap:10px;align-items:center}.checks svg{flex:none;color:var(--sage)}
+/* faq */
+.faq>div{max-width:840px;margin-top:30px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:20px 0;font:700 19px "Schibsted Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:.8;font-weight:500}details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--mut);max-width:44em}
+/* cta + footer */
+.cta{background:var(--hl);text-align:center;border-block:2px solid var(--ink)}.cta p{font-size:19px;margin:14px auto 30px;max-width:34em;color:#3b3510}
+.cta .btn.ink{background:var(--ink);color:#fff}.cta .btn.ink:hover{background:#000}
+footer{background:var(--manila);font-size:14.5px;color:var(--mut);padding-block:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}footer nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:980px){.hero .wrap,.truth .wrap,.ats{grid-template-columns:minmax(0,1fr)}.steps,.tpls{grid-template-columns:minmax(0,1fr)}.steps::before{display:none}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.tpls{max-width:420px}}
+@media(max-width:640px){.links{display:none}.nav .btn{margin-left:auto}
+ .desk{min-height:0;display:grid;gap:14px;padding-top:4px}.folder,.ex{display:none}.sheet,.posting,.sticky,.note{position:relative;inset:auto;width:auto;max-width:none;transform:none}.sheet{padding:24px 22px;font-size:11.4px}
+ .desk .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.posting .clip{display:none}
+ .feats,.checks{grid-template-columns:minmax(0,1fr)}.ctas{display:grid}.btn{width:100%}.nav .btn{width:auto;min-height:40px;padding:0 14px;font-size:14px}.logo{font-size:18px}}
+@media(min-width:641px){.desk .row2{display:contents}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.sheet .m{animation:none;background-size:100% 100%}.sheet .gap path{animation:none;stroke-dashoffset:0}.rv{opacity:1;transform:none;transition:none}}
+</style></head><body>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1b1f24"/><rect x="9" y="6" width="14" height="20" rx="2" fill="#fff"/><rect x="11.5" y="10" width="9" height="2" rx="1" fill="#1b1f24"/><rect x="11" y="14" width="10" height="3.4" rx="1" fill="#ffe14a"/><rect x="11.5" y="19.5" width="6" height="2" rx="1" fill="#1b1f24"/></svg>Resume Studio</a>
+ <nav class="links" aria-label="Sections"><a href="#how">How it works</a><a href="#templates">Templates</a><a href="#truth">Our rule</a><a href="#faq">FAQ</a></nav>
+ <a class="btn hl" href="/app#job">Open the app</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>Get your resume past the software and in front of a person.</h1>
+  <p class="lede">Paste a job posting and your resume. Resume Studio reads the job like a recruiter, scores you like an ATS, and rewrites your resume in the employer's language, using only your real experience.</p>
+  <div class="ctas"><a class="btn hl" href="/app#job">Tailor my resume, free</a><a class="btn ghost" href="/app#review">Check my ATS score</a></div>
+  <p class="trust"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>No sign-up</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Stays in your browser</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>PDF and Word downloads</span></p>
+ </div>
+ <div class="desk" aria-label="Illustration: a resume marked up against a job posting">
+  <span class="ex">Illustration</span>
+  <div class="folder"></div>
+  <div class="sheet" aria-hidden="true">
+   <div class="nm">ALEX MORGAN</div><div class="ct">Toronto, ON • alex.morgan@email.com • linkedin.com/in/alexmorgan</div>
+   <div class="hd">PROFESSIONAL SUMMARY</div><div class="ln" style="width:97%"></div><div class="ln" style="width:90%"></div>
+   <div class="hd">EXPERIENCE</div>
+   <div class="rl"><span>Security Operations Analyst</span><i>Jan 2024 – Present</i></div><div style="font-weight:700">Northbridge Health, Toronto, ON</div>
+   <ul><li>Triaged <span class="gap">[ADD METRIC]<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M6 22C8 6 92 2 95 18c3 16-80 22-90 10-4-5 2-12 12-15" fill="none" stroke="#d7263d" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1"/></svg></span> alerts per shift in <span class="m">Splunk</span></li>
+   <li>Wrote 6 <span class="m">incident response</span> playbooks used by the on-call team</li>
+   <li>Tuned <span class="m">SIEM</span> correlation rules to reduce false positives</li></ul>
+   <div class="hd">SKILLS</div><div class="ln" style="width:88%"></div><div class="ln" style="width:64%"></div>
+   <div class="hd">EDUCATION</div><div class="ln" style="width:76%"></div>
+  </div>
+  <div class="row2">
+   <div class="posting"><svg class="clip" viewBox="0 0 20 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 14V8a4 4 0 0 1 8 0v22a6 6 0 0 1-12 0V12"/></svg><b>SOC Analyst I</b><ul><li><span class="ok">✓</span>Splunk</li><li><span class="ok">✓</span>SIEM</li><li><span class="ok">✓</span>Incident response</li><li><span class="no">✗</span>CrowdStrike</li><li><span class="no">✗</span>Security+</li></ul></div>
+   <div class="sticky"><small>Match to this job</small><strong>78</strong><small>3 of 5 keywords, 1 metric missing</small></div>
+  </div>
+  <div class="note">Red pen: add the real number. Nothing is guessed for you.</div>
+ </div>
+</div></section>
+<div class="sources"><div class="wrap"><span>Paste a posting from</span><b>LinkedIn</b><b>Indeed</b><b>Glassdoor</b><b>Workday</b><b>Greenhouse</b><b>any careers page</b></div></div>
+
+<section class="band" id="how"><div class="wrap">
+ <span class="kicker">How it works</span><h2>Three steps. About fifteen minutes.</h2>
+ <p class="sub">Like sitting down with a good recruiter: they read the job, read your resume, then ask the questions that turn duties into results.</p>
+ <div class="steps">
+  <div class="step"><div class="dot">1</div><h3>Decode the job</h3><p>Paste the posting. See its must-haves, hiring goals, ATS keywords and the knockout requirements that filter people out.</p>
+   <div class="mini"><table><tr><td>Must-have</td><td>SIEM, incident response</td></tr><tr><td>Hiring goal</td><td>Cut the alert backlog</td></tr><tr><td>Knockout</td><td>Security+ required</td></tr></table></div></div>
+  <div class="step"><div class="dot">2</div><h3>Check your resume</h3><p>Upload a PDF or Word file. Get an ATS score, a parse test showing what software actually reads, and line-by-line fixes.</p>
+   <div class="mini"><b>Parse test</b><br><span class="ok">✓</span> Name <span class="ok">✓</span> Email <span class="ok">✓</span> Dates<br><span class="no">✗</span> LinkedIn URL not found</div></div>
+  <div class="step"><div class="dot">3</div><h3>Tailor and download</h3><p>Your resume is rewritten for the role. You're asked for the real numbers behind each result, then you download a PDF or Word file.</p>
+   <div class="mini"><div class="bubble">Roughly how many alerts did you triage per shift? A range is fine.</div></div></div>
+ </div>
+</div></section>
+
+<section class="band manila" id="templates"><div class="wrap">
+ <span class="kicker">Templates</span><h2>Clean layouts that ATS software can read.</h2>
+ <p class="sub">Every template is single-column real text: no tables, text boxes or icons that confuse parsers. Switch any time; your content stays.</p>
+ <div class="tpls">
+  <div class="tpl"><div class="thumb t1" aria-hidden="true"><div class="n">Alex Morgan</div><div class="c">Toronto, ON • alex@email.com • linkedin.com/in/alex</div><div class="h">PROFESSIONAL SUMMARY</div><div class="l"></div><div class="l s"></div><div class="h">SKILLS</div><div class="l"></div><div class="l s"></div><div class="h">EXPERIENCE</div><div class="r"><span>Security Analyst</span><i style="font-weight:400">2024 – Present</i></div><div class="l"></div><div class="l"></div><div class="l s"></div><div class="h">EDUCATION</div><div class="l s"></div><div class="h">CERTIFICATIONS AND ACHIEVEMENTS</div><div class="l s"></div></div><h3>Professional <span class="tag">Default</span></h3><p>Times New Roman, underlined headings. A classic that reads well everywhere.</p></div>
+  <div class="tpl"><div class="thumb t2" aria-hidden="true"><div class="n">Alex Morgan</div><div class="c">Toronto, ON | alex@email.com | linkedin.com/in/alex</div><div class="h">Summary</div><div class="l"></div><div class="l s"></div><div class="h">Skills</div><div class="l"></div><div class="h">Experience</div><div class="r"><span>Security Analyst</span><span style="font-weight:400">2024 – Present</span></div><div class="l"></div><div class="l"></div><div class="l s"></div><div class="h">Projects</div><div class="l s"></div><div class="h">Education</div><div class="l s"></div></div><h3>Modern sans</h3><p>Arial with ruled headings. Crisp on screen, good for tech and business roles.</p></div>
+  <div class="tpl"><div class="thumb t3" aria-hidden="true"><div class="n">Alex Morgan</div><div class="c">Toronto, ON | alex@email.com | linkedin.com/in/alex</div><div class="h">Summary</div><div class="l"></div><div class="l s"></div><div class="h">Skills</div><div class="l"></div><div class="h">Experience</div><div class="r"><span>Security Analyst</span><span style="font-weight:400">2024 – Present</span></div><div class="l"></div><div class="l"></div><div class="l s"></div><div class="h">Education</div><div class="l s"></div></div><h3>Classic serif</h3><p>Georgia with ruled headings. A warmer look for education, healthcare and public sector.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <span class="kicker">Features</span><h2>Everything a recruiter checks, in one place.</h2>
+ <div class="feats">
+  <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg></div><h3>ATS score and parse test</h3><p>Keyword match, measurable results, structure and format, plus exactly which fields a parser can and can't read.</p></div>
+  <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg></div><h3>Job decoder</h3><p>A long posting becomes a clear table: skills, responsibilities, hiring goals, standout traits and hard filters.</p></div>
+  <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Truth check</h3><p>Every number, employer and school is traced back to your own words. Anything else is flagged before you download.</p></div>
+  <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v10H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Interview-style builder</h3><p>No resume yet? Answer one friendly question at a time and watch it come together on the page.</p></div>
+  <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7v.01M12 16v-3.5a2 2 0 0 1 4 0V16M12 10v6"/></svg></div><h3>LinkedIn kit</h3><p>A searchable headline, an About section with a strong opening, skills to pin and role descriptions.</p></div>
+  <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Mock interviews</h3><p>Questions built from your resume and the job, each answer scored with a stronger version to learn from.</p></div>
+ </div>
+</div></section>
+
+<section class="band manila truth" id="truth"><div class="wrap">
+ <div><span class="kicker">Our rule</span><h2>We change how you say it, never what you did.</h2>
+  <p class="sub">Padded resumes fall apart in the first interview or the background check. So the rewrite keeps every fact yours, and asks you when something's missing.</p>
+  <ul class="rules">
+   <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg>No invented employers, titles or dates</li>
+   <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg>No made-up numbers or percentages</li>
+   <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg>No skills copied from the posting that you haven't used</li></ul></div>
+ <div class="pad">
+  <div><small>Your line</small><p class="was">Responsible for monitoring security alerts and helping with incidents.</p></div>
+  <div class="now"><small>Rewritten: action, task, result</small><p>Monitored and triaged <span class="ph">[ADD METRIC]</span> daily security alerts in <span class="m">Splunk</span>, escalating confirmed incidents to the response team.</p></div>
+  <div class="never"><small>What we won't write unless you say it's true</small><p>"Cut incident response time by 40%."</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap ats">
+ <div><span class="kicker">Why ATS matters</span><h2>Most resumes are read by software first.</h2>
+  <p class="sub">Applicant tracking systems such as Workday, Greenhouse, iCIMS and Taleo turn your file into fields, then recruiters search those fields by keyword. If dates can't be read, or your resume never uses the job's own words, a person may never see it.</p>
+  <p style="margin-top:30px"><a class="btn hl" href="/app#review">Run a free ATS check</a></p></div>
+ <ul class="checks">
+  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Contact details readable</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Standard section headings</li>
+  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Dates on every role</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Keyword match to the job</li>
+  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Results with real numbers</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>No weak openers</li>
+  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>No first-person pronouns</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Right length for your level</li>
+  <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Single-column, text-based layout</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>Knockout requirements met</li></ul>
+</div></section>
+
+<section class="band manila" id="faq"><div class="wrap faq">
+ <span class="kicker">FAQ</span><h2>Questions, answered.</h2>
+ <div>
+  <details><summary>Is it really free? Do I need an account?</summary><p>Yes, it's free and there's no sign-up. Open the app and start. Fair-use limits apply to the AI features so the service stays available for everyone.</p></details>
+  <details><summary>Can I just paste a LinkedIn or Indeed link?</summary><p>Paste the link and the app opens the posting for you. Job sites require sign-in and block automated reading, so the last step is yours: select all on the posting, copy, and paste. Menus and clutter in the paste are ignored.</p></details>
+  <details><summary>Where does my resume go?</summary><p>Your resume, answers and saved versions stay in your own browser. When you press an AI button, the text for that step is sent securely to Claude, Anthropic's AI model, to produce the result. See the <a href="/privacy">privacy policy</a>.</p></details>
+  <details><summary>Will the AI make things up to make me look better?</summary><p>No. The AI is told to use only your facts, and a separate check in the app compares every number and name on your resume with what you actually wrote or said. Missing results are marked [ADD METRIC] for you to fill in.</p></details>
+  <details><summary>Which file should I upload to job sites and LinkedIn?</summary><p>Use the PDF for LinkedIn's Featured section, Easy Apply and most job portals. Use Word (.docx) when a portal asks for it or a recruiter wants to edit. Both are single-column and ATS-safe.</p></details>
+  <details><summary>Does a high score guarantee an interview?</summary><p>No tool can promise that. A high score means software can read your resume and it clearly matches the job's language and requirements, which is what gets it in front of a person.</p></details>
+ </div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+ <h2>Your next application, done properly.</h2>
+ <p>Paste the job you want. Leave with a tailored, truthful, ATS-ready resume.</p>
+ <div class="ctas" style="justify-content:center"><a class="btn ink" href="/app#job">Start now. It's free</a><a class="btn ghost" href="/app#build">I don't have a resume yet</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Resume Studio · AI by Claude, from Anthropic</span><nav aria-label="Footer"><a href="/app">App</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+<script>{document.getElementById('yr').textContent=new Date().getFullYear();
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const els=document.querySelectorAll('.step,.tpl,.feat,.pad,.checks,details');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)})}}</script>
+</body></html>

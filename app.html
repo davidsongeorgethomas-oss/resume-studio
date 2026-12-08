@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Studio App</title><meta name="robots" content="noindex"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1f24'/%3E%3Crect x='9' y='6' width='14' height='20' rx='2' fill='%23fff'/%3E%3Crect x='11.5' y='10' width='9' height='2' rx='1' fill='%231b1f24'/%3E%3Crect x='11' y='14' width='10' height='3.4' rx='1' fill='%23ffe14a'/%3E%3Crect x='11.5' y='19.5' width='6' height='2' rx='1' fill='%231b1f24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly recruiter's desk in daylight: warm, clear, honest.
+   IDEA: a manila folder workspace: highlighter for what matches, red pen only for what's missing.
+   PICTURE: the resume itself, a real letter-size sheet beside the interviewer.
+   COLOUR and TYPE: manila ground, white cards, ink #1b1f24, highlighter #ffe14a, red pen #d7263d, sage; Schibsted Grotesk + Inter.
+   LAYOUT: light top bar with steps; working column beside the sheet; stacks below 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4eddd,#17191c);--panel:light-dark(#faf6ec,#20252a);--card:light-dark(#fff,#262c32);--ink:light-dark(#1b1f24,#eef1f3);--mut:light-dark(#5b6068,#9aa5af);--line:light-dark(#e3dac6,#353d45);--red:light-dark(#d7263d,#ff6b7d);--hl:#ffe14a;--ok:light-dark(#2f7d4f,#4cc985);--warn:light-dark(#9a5b00,#f0a030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.1;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.red{background:var(--hl);color:#1b1f24;border-color:#1b1f24;font-weight:600;box-shadow:2px 2px 0 #1b1f24}button.red:hover{box-shadow:3px 3px 0 #1b1f24;transform:translate(-1px,-1px)}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #1b1f24;outline-offset:2px;box-shadow:0 0 0 6px var(--hl)}
+textarea,input,select{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+textarea{resize:vertical}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:12px max(4vw,16px);background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+header h1{font-size:22px;font-weight:800}
+nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}nav button{background:transparent;color:var(--mut);border-color:transparent}nav button:hover{color:var(--ink)}
+nav button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;margin-right:6px}
+nav button[aria-selected=true]{background:var(--hl);border-color:#1b1f24;color:#1b1f24;font-weight:600}
+.ctx{padding:10px max(4vw,16px);background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.ctx .kw{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
+.chip.hit{border-color:var(--ok);color:var(--ok)}.chip.miss{border-color:var(--red);color:var(--red)}
+main{padding:20px max(4vw,16px) 48px;max-width:1500px;margin:auto}
+.view{display:none}.view.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.col{display:grid;gap:12px}
+.strip{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 20px -18px #4a3b1a55;padding:14px 16px}
+.strip h3{font-size:16px;margin-bottom:8px}.strip h2{font-size:24px;margin-bottom:6px}
+.rule{border-left:4px solid var(--red)}
+.chat{height:min(52vh,540px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px}
+.msg{max-width:92%;padding:10px 13px;border-radius:10px;white-space:pre-wrap;font-size:15px}
+.msg.ai{background:var(--panel);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--ink);color:var(--bg);align-self:flex-end}
+.msg.sys{align-self:center;font-size:13px;color:var(--mut);background:none;padding:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meter{height:8px;background:var(--panel);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink);transition:width .5s}
+.small{font-size:13px;color:var(--mut)}
+.desk{position:sticky;top:12px;display:grid;gap:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.paper{background:#fff;color:#111;aspect-ratio:8.5/11;overflow:auto;padding:5.5% 6.5%;box-shadow:0 1px 0 #0002,0 18px 40px -18px #0006;font:10.5px/1.38 Arial,Helvetica,sans-serif;border-radius:2px}
+.paper.t-serif{font-family:Georgia,"Times New Roman",serif}
+.paper [contenteditable]:hover{background:#fff5d6}.paper [contenteditable]:focus{outline:1px dashed var(--red);background:#fffbe9}
+.paper mark{background:none;color:#c41a10;font-weight:700;border-bottom:1.5px solid #e8251a}.paper mark.uv{background:#ffe2df;font-weight:400}
+.empty{height:100%;display:grid;place-content:center;text-align:center;color:#8a929a;gap:10px;font:15px/1.5 Inter,sans-serif}
+.empty i{display:block;height:9px;background:#eceff1;border-radius:4px;margin:6px auto}
+.p-name{font-size:2.05em;font-weight:700;text-align:center}
+.p-con{text-align:center;color:#333;margin-top:2px}
+.p-h{font-weight:700;text-transform:uppercase;font-size:1.05em;border-bottom:1.2px solid #111;margin:1.1em 0 .45em;padding-bottom:1px}
+.p-e{margin-bottom:.6em}.p-top{display:flex;justify-content:space-between;gap:1em}.p-top b{font-weight:700}.p-top span{white-space:nowrap}
+.p-sub{display:flex;justify-content:space-between;gap:1em;font-style:italic}
+.paper.t-cyber{font:11px/1.45 "Times New Roman",Times,serif}.t-cyber .p-name{text-transform:uppercase;font-size:1.85em}.t-cyber .p-con{color:#111}.t-cyber .p-h{border:0;text-decoration:underline;text-underline-offset:2px;font-size:1.12em;margin:1.25em 0 .4em}.t-cyber [data-p=summary]{text-align:justify}.t-cyber .p-top>span{font-style:italic;font-weight:400}.t-cyber .p-sub{justify-content:flex-start;gap:0;font-style:normal;font-weight:700}.t-cyber .p-sub>span:last-child:has(>[data-p]:not(:empty))::before{content:", "}
+.paper ul{margin:.2em 0 0;padding-left:1.25em}.paper li{margin:.1em 0}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.big{font:700 clamp(56px,9vw,96px)/1 "Inter Tight",sans-serif}.big small{font-size:.3em;color:var(--mut)}
+.bars{display:grid;gap:7px}.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px}.bar b{text-align:right;font-weight:600}
+.list{margin:0;padding-left:1.2em}.list li{margin:.3em 0}
+.chk{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:6px;font-size:14px;margin:4px 0}.chk i{font-style:normal;font-weight:700}
+.g{color:var(--ok)}.r{color:var(--red)}.w{color:var(--warn)}
+.rw{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:4px;font-size:14px}.rw s{color:var(--mut)}.rw em{color:var(--mut);font-size:13px}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;font-size:14px;color:var(--mut)}
+.drop.over{border-color:var(--red);color:var(--red)}
+.link{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.link ol{margin:6px 0 0;padding-left:1.2em}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut);font-weight:600}td:first-child{font-weight:600;width:11em}
+td ul{margin:0;padding-left:1.1em}
+.banner{background:var(--red);color:#fff;padding:10px max(4vw,16px);font-size:14px;display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:min(720px,94vw);width:100%;padding:20px}
+dialog::backdrop{background:#0008}
+.kit{white-space:pre-wrap;background:var(--panel);border-radius:8px;padding:10px;font-size:14px;margin:6px 0 12px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.meter i{transition:none}}
+@media(max-width:900px){.view.on{grid-template-columns:minmax(0,1fr)}.desk{position:static;order:-1}.chat{height:46vh}}
+@media(max-width:600px){header{padding:10px 14px;gap:8px}header h1{font-size:19px}nav{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}nav button{flex:none}.paper{font-size:8.6px}.score{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7em minmax(0,1fr) 2.4em}nav button{padding:0 10px}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0;width:auto}}
+</style></head><body>
+<header><a href="/" style="text-decoration:none;color:inherit"><h1>Resume Studio</h1></a>
+<nav role="tablist"><button data-v="job" aria-selected="true"><b>1</b>Job</button><button data-v="review"><b>2</b>Your resume</button><button data-v="build"><b>3</b>Build</button><button data-v="practice">Practice</button></nav></header>
+<div class="banner" id="banner">AI features need Claude. Open this page on claude.ai and allow it to ask Claude. ATS checks and exports still work.</div>
+<div class="ctx" id="ctx"></div>
+<main>
+<section class="view on" id="v-job">
+ <div class="col">
+  <div class="strip col"><h2>Paste the job</h2>
+   <label for="jd" class="small">A LinkedIn, Indeed or company link, or the job description itself. Copying the whole page is fine; clutter is ignored.</label>
+   <textarea id="jd" rows="12" placeholder="https://www.linkedin.com/jobs/view/…   or paste the full job description"></textarea>
+   <div class="link" id="linkBox"></div>
+   <div class="row"><button class="red" id="decode">Decode the job</button><span class="small" id="jst"></span></div>
+  </div>
+  <div class="strip rule"><h3>The rule</h3><p style="margin:0;font-size:15px">Nothing fake, ever. Every number, employer, date, tool and achievement on your resume must come from your own resume or your own answers. Where a result is missing, the page marks <b class="r">[ADD METRIC]</b> for you to fill in, and a truth check flags anything it can't trace back to you.</p></div>
+ </div>
+ <div class="col" id="decodeOut"><div class="strip"><h2>What the employer is really hiring for</h2><p class="small">Decode the job to get its key skills, responsibilities, hiring goals, ATS keywords, standout traits and knockout requirements. Your resume is then scored and written against it.</p></div></div>
+</section>
+<section class="view" id="v-review">
+ <div class="col">
+  <div class="strip col"><h2>Share your resume</h2>
+   <div class="drop" id="drop">Drop a PDF, DOCX or TXT here, or <button id="pick" style="min-height:36px">choose a file</button><input type="file" id="file2" accept=".pdf,.docx,.txt,.md" hidden></div>
+   <textarea id="rtext" rows="13" placeholder="…or paste your resume text"></textarea>
+   <div class="row"><button class="pri" id="run">Review against the job</button><button class="red" id="fixB">Fix & tailor it</button><span class="small" id="rst"></span></div>
+   <p class="small" style="margin:0">No resume? <a href="#build" id="noRes">Build one by interview</a> instead.</p></div>
+  <div class="strip" id="parse"><h3>ATS parse test</h3><p class="small">What a parser pulls from your file: name, contact, sections and dates. Load a resume to see it.</p></div>
+ </div>
+ <div class="col" id="rep"><div class="strip"><div class="score"><div class="big">–<small>/100</small></div><div><h2>Your score against this job</h2><p class="small">An instant ATS check appears as soon as your resume loads. "Review" adds a recruiter's read; "Fix & tailor" rewrites it using only your facts.</p></div></div></div></div>
+</section>
+<section class="view" id="v-build">
+ <div class="col">
+  <div class="strip" style="padding:0"><div class="chat" id="chat" aria-live="polite"></div>
+   <div style="padding:12px;border-top:1px solid var(--line)" class="col">
+    <textarea id="ans" rows="3" placeholder="Answer here. Real numbers only. Say &quot;don't know&quot; if you don't have one."></textarea>
+    <div class="row"><button class="pri" id="send">Send</button><button id="skip">Don't know</button><span class="small" id="st"></span></div>
+   </div></div>
+  <div class="strip" id="guard"></div>
+  <div class="strip"><h3>Finish</h3><div class="tools"><button class="red" id="polish">Tailor & strengthen</button><button id="lkd">LinkedIn kit</button><button id="saveV">Save version</button><select id="vers" style="width:auto;min-height:44px" aria-label="Saved versions"><option value="">Saved versions…</option></select><button id="reset">Start over</button></div>
+   <p class="small" style="margin:8px 0 0">Bullets use action + task + result. Keywords from the posting are only used where your experience shows them.</p></div>
+ </div>
+ <div class="desk">
+  <div class="tools"><button class="pri" id="dPdf">Download PDF</button><button id="dDocx">DOCX</button><button id="dTxt">TXT</button><button id="cp">Copy text</button>
+   <select id="tpl" style="width:auto;min-height:44px" aria-label="Template"><option value="t-cyber">Professional (Times)</option><option value="">Modern sans</option><option value="t-serif">Classic serif</option></select></div>
+  <div class="paper" id="paper"></div>
+  <p class="small" style="margin:0;text-align:center">Click any line to edit it. <b class="r">Red</b> = fill in or confirm before sending.</p>
+  <div class="strip" id="live"></div>
+ </div>
+</section>
+<section class="view" id="v-practice">
+ <div class="col"><div class="strip" style="padding:0"><div class="chat" id="pchat"></div>
+  <div style="padding:12px;border-top:1px solid var(--line)" class="col">
+   <div class="row"><select id="qtype" style="width:auto" aria-label="Question type"><option>Behavioral</option><option>Technical</option><option>Role-specific</option><option>Tough / curveball</option></select><button class="pri" id="pstart">New question</button></div>
+   <textarea id="pans" rows="4" placeholder="Answer as you would out loud. Aim for 60–120 seconds."></textarea>
+   <div class="row"><button class="red" id="psend">Get feedback</button><span class="small" id="pst"></span></div></div></div></div>
+ <div class="col" id="pfb"><div class="strip"><h3>How you'll be scored</h3><ul class="list"><li><b>Structure</b>: situation, task, action, result, in that order.</li><li><b>Specifics</b>: your actions ("I"), tools, numbers.</li><li><b>Result</b>: an outcome you can measure, and what you learned.</li><li><b>Fit</b>: tied back to the decoded job.</li></ul></div></div>
+</section>
+</main>
+<footer style="padding:18px max(4vw,16px) 28px;font-size:13px;color:var(--mut);text-align:center">Your resume and answers are saved only in this browser. Text is sent to Claude (Anthropic) only when you press an AI button. Nothing is ever invented about you. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+<dialog id="dlg"><div id="dlgb"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button id="dlgc">Close</button></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3000)};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('rs2.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rs2.'+k,JSON.stringify(v))}catch{}}};
+const EMPTY={name:'',email:'',phone:'',location:'',links:[],headline:'',summary:'',skills:[],experience:[],projects:[],education:[],certifications:[]};
+const fresh=()=>({jd:'',decode:null,src:'',resume:null,chat:[],cov:0,edits:'',review:null});
+let st=Object.assign(fresh(),LS.get('state',{}));
+let versions=LS.get('versions',[]);
+const save=()=>LS.set('state',st);
+const spin=t=>`<span class="spin"></span> ${t}`;
+async function busy(btn,label,fn){const o=btn.innerHTML;btn.disabled=true;btn.innerHTML=spin(label);try{await fn()}catch(e){toast(e?.message||'Something went wrong. Try again.')}btn.disabled=false;btn.innerHTML=o}
+
+/* ---------- Claude ---------- */
+/* Two modes: inside claude.ai (uses the viewer's Claude) or self-hosted (calls /api/ask with the site owner's API key). */
+const HOSTED=!window.claude&&!/claudeusercontent\.com$|claude\.ai$/.test(location.hostname);if(HOSTED)document.documentElement.dataset.theme='light';
+let S=null;const ready=(async()=>{if(HOSTED)return null;try{S=await window.claude?.use('sample')}catch{}if(!S)$('#banner').style.display='block';return S})();
+const parseJSON=t=>{t=String(t||'').replace(/^\s*```(?:json)?|```\s*$/g,'').trim();try{return JSON.parse(t)}catch{}const a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1));throw{message:'Got an unreadable answer. Try again.'}};
+async function ask(prompt,tier='default'){
+ if(HOSTED){let r;try{r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,tier})})}catch{throw{message:'Network error. Check your connection.'}}
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw{message:d.error||'Server error ('+r.status+')'};const v=parseJSON(d.text);if(v?.error==='off_topic')throw{message:'Resume Studio only handles resume and job tasks.'};return v}
+ await ready;if(!S)throw{message:'AI is unavailable in this view.'};
+ try{return await S.json(prompt,{modelTier:tier})}catch(e){if(e?.code==='rate_limited')throw{message:'Rate limited. Wait a minute and try again.'};throw e}}
+const TRUTH=`STRICT TRUTH RULE (overrides everything): Use ONLY facts found in SOURCE (the candidate's own resume and their own answers). Never add or alter employers, job titles, dates, degrees, schools, certifications, tools, technologies, skills, team sizes, numbers, percentages, money, scope or achievements. Never copy facts or numbers from the job posting into the resume. You may rephrase, reorder, merge, trim and use the posting's wording for something SOURCE clearly shows (e.g. SOURCE says "watched Splunk alerts" → "Monitored and triaged SIEM alerts in Splunk"). If a bullet lacks a result or metric, write it truthfully and insert the literal placeholder [ADD METRIC] where the number belongs. A posting keyword the candidate hasn't shown goes in "gaps", never into the resume.`;
+const RULES=`ATS & recruiter rules: single column; standard headings (Summary, Skills, Experience, Projects, Education, Certifications); reverse chronological; dates "Mon YYYY". Bullets = strong action verb + task + result, ≤ 2 lines, 3–6 for recent roles, most relevant first. No pronouns, no clichés (hard-working, team player, results-driven), no "responsible for". Use the posting's exact keyword spelling where truthful; spell out key acronyms once. Summary 2–3 lines: title + years + top strengths + one real result. Headline: target title | 2–3 real key skills. Skills grouped, concrete, no soft-skill filler. 1 page under ~8 years' experience.`;
+const SCHEMA=`Resume JSON: {"name":"","email":"","phone":"","location":"","links":[""],"headline":"","summary":"","skills":[{"group":"","items":[""]}],"experience":[{"title":"","company":"","location":"","start":"","end":"","bullets":[""]}],"projects":[{"name":"","detail":"","bullets":[""]}],"education":[{"degree":"","school":"","location":"","end":"","detail":""}],"certifications":[""]}. Omit nothing from the schema; use "" or [] when unknown.`;
+const job=()=>`JOB POSTING (may contain website clutter; ignore it):\n${st.jd.slice(0,10000)||'(none given)'}\n${st.decode?'DECODED JOB: '+JSON.stringify({title:st.decode.title,company:st.decode.company,mustHave:st.decode.mustHave,keywords:st.decode.keywords,hiringGoals:st.decode.hiringGoals}):''}`;
+const source=()=>`SOURCE — candidate's own resume:\n${st.src.slice(0,14000)||'(none)'}\nSOURCE — candidate's own answers and edits:\n${st.chat.filter(m=>m.r==='me').map(m=>'- '+m.t).join('\n')||'(none)'}\n${st.edits?'- edits made by candidate: '+st.edits.slice(-4000):''}`;
+
+/* ---------- truth guard (runs locally, independent of the AI) ---------- */
+const corpus=()=>(st.src+'\n'+st.chat.filter(m=>m.r==='me').map(m=>m.t).join('\n')+'\n'+st.edits).toLowerCase();
+let NUMS=new Set();
+const normN=x=>x.replace(/[^\d.]/g,'').replace(/\.+$/,'').replace(/\.0+$/,'');
+const refreshNums=()=>{NUMS=new Set((corpus().match(/\d[\d,.]*/g)||[]).map(normN))};
+const numOK=p=>{const d=normN(p);return !d||NUMS.has(d)};
+const TOK=/(\[[^\]\n]{1,30}\]|\$?\d[\d,.]*\s?(?:%|[kKmMbB]\b|\+)?)/;
+const mk=v=>String(v??'').split(TOK).map((p,i)=>i%2?(p[0]==='['?`<mark>${esc(p)}</mark>`:numOK(p)?esc(p):`<mark class="uv" title="Not found in your resume or answers">${esc(p)}</mark>`):esc(p)).join('');
+function guard(){refreshNums();const r=st.resume;if(!r)return {ph:0,uv:[],ent:[]};const c=corpus();let ph=0,uv=[];
+ const walk=v=>{if(typeof v==='string'){ph+=(v.match(/\[[^\]\n]{1,30}\]/g)||[]).length;(v.match(/\$?\d[\d,.]*\s?(?:%|[kKmMbB]\b|\+)?/g)||[]).forEach(n=>{if(!numOK(n))uv.push(n.trim())})}else if(v&&typeof v==='object')Object.values(v).forEach(walk)};walk(r);
+ const known=s=>!s||!c.trim()||String(s).toLowerCase().split(/[^a-z0-9+#]+/).filter(w=>w.length>3).some(w=>c.includes(w))||c.includes(String(s).toLowerCase());
+ const ent=[...(r.experience||[]).flatMap(e=>[e.company,e.title]),...(r.education||[]).flatMap(e=>[e.school,e.degree]),...(r.certifications||[])].filter(x=>x&&!known(x));
+ return {ph,uv:[...new Set(uv)],ent}}
+function renderGuard(){const g=guard(),ok=!g.ph&&!g.uv.length&&!g.ent.length;
+ $('#guard').innerHTML=`<h3>Truth check ${ok&&st.resume?'<span class="g">✓ passed</span>':''}</h3>`+(!st.resume?'<p class="small" style="margin:0">Runs on every change: each number, employer, school and certification must trace back to your resume or your answers.</p>':ok?'<p class="small" style="margin:0">Every number, employer, school and certification traces back to your own resume or answers.</p>':
+ `${g.ph?`<div class="chk"><i class="r">!</i><span><b>${g.ph} placeholder(s)</b> like [ADD METRIC]. Click them on the page and type the real number, or tell the interviewer.</span></div>`:''}
+ ${g.uv.length?`<div class="chk"><i class="r">!</i><span><b>Not found in your words:</b> ${g.uv.map(esc).join(', ')}. If these are true, confirm them. If not, replace them.</span></div>`:''}
+ ${g.ent.length?`<div class="chk"><i class="r">!</i><span><b>Names not found in your words:</b> ${g.ent.map(esc).join(', ')}</span></div>`:''}
+ <div class="row" style="margin-top:8px">${g.uv.length||g.ent.length?'<button id="gOk">These are true</button>':''}${g.uv.length?'<button id="gRm">Replace numbers with [ADD METRIC]</button>':''}</div>`);
+ $('#gOk')&&($('#gOk').onclick=()=>{st.edits+='\n'+[...g.uv,...g.ent].join(' ');save();renderPaper()});
+ $('#gRm')&&($('#gRm').onclick=()=>{const fix=v=>typeof v==='string'?v.split(TOK).map((p,i)=>i%2&&p[0]!=='['&&!numOK(p)?'[ADD METRIC]':p).join(''):Array.isArray(v)?v.map(fix):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,['start','end','phone','email','links'].includes(k)?x:fix(x)])):v;st.resume=fix(st.resume);save();renderPaper()});
+ return g}
+
+/* ---------- file reading ---------- */
+const load=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Could not load a helper library. Paste the text instead.'));document.head.appendChild(s)});
+const CD='https://cdnjs.cloudflare.com/ajax/libs/';
+async function readFile(f){const n=f.name.toLowerCase();
+ if(n.endsWith('.pdf')){await load(CD+'pdf.js/3.11.174/pdf.worker.min.js');await load(CD+'pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc=CD+'pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let out=[];
+  for(let i=1;i<=pdf.numPages;i++){const c=await(await pdf.getPage(i)).getTextContent();let line='';for(const it of c.items){line+=it.str;if(it.hasEOL){out.push(line);line=''}else if(it.str&&!/\s$/.test(it.str))line+=' '}if(line)out.push(line)}
+  return {text:out.join('\n').replace(/ +/g,' ').replace(/ \n/g,'\n'),pages:pdf.numPages}}
+ if(n.endsWith('.docx')){await load(CD+'mammoth/1.6.0/mammoth.browser.min.js');return {text:(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}}
+ return {text:await f.text()}}
+
+/* ---------- ATS engine ---------- */
+const STOP=new Set('a an and or the to of in on for with by as at from is are be was were will can you your our we us this that these those it its their they who what which all any not but if into within across per such other more most must should may including include includes etc able ability strong excellent good work working experience years year plus preferred required requirements responsibilities role team teams job position candidate company opportunity skills skill knowledge understanding using use based new well also help ensure provide support related day apply save show more see linkedin indeed jobs posted ago applicants easy'.split(' '));
+function localKw(jd){const words=jd.toLowerCase().replace(/[^a-z0-9+#./\- ]/g,' ').split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)&&!/^\d+$/.test(w));const f={};
+ words.forEach((w,i)=>{f[w]=(f[w]||0)+1;const b=words[i+1];if(b&&!STOP.has(b))f[w+' '+b]=(f[w+' '+b]||0)+1.4});
+ return Object.entries(f).filter(([,v])=>v>=2.4).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).slice(0,22)}
+const isUrl=s=>/^https?:\/\/\S+$/i.test(s.trim());
+const keywords=()=>st.decode?.keywords?.length?st.decode.keywords:(st.jd&&!isUrl(st.jd)?localKw(st.jd):[]);
+const has=(txt,k)=>{const t=txt.toLowerCase();return k.toLowerCase().split(/\s*\/\s*|\s+or\s+|\s*\(\s*|\)/).filter(Boolean).some(v=>t.includes(v.trim()))};
+const WEAK=/^(responsible for|duties|helped|assisted|worked on|participated|involved in|tasked with|in charge of|handled)/i;
+function ats(text){const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);
+ const bullets=lines.filter(l=>/^[•\-*▪◦●–]\s*/.test(l)).map(l=>l.replace(/^[•\-*▪◦●–]\s*/,''));
+ const kw=keywords(),hit=kw.filter(k=>has(text,k)),words=(text.match(/\b\w+\b/g)||[]).length;
+ const metric=bullets.filter(b=>/\d|%|\$/.test(b)&&!/\[ADD METRIC\]/.test(b)).length,weak=bullets.filter(b=>WEAK.test(b)),pron=(text.match(/\b(I|my|me|we|our)\b/g)||[]).length;
+ const checks=[['Email',/[\w.+-]+@[\w-]+\.[\w.]+/.test(text)],['Phone',/(\+?\d[\d\s().-]{8,}\d)/.test(text)],['LinkedIn URL',/linkedin\.com\/in\//i.test(text)],
+  ['Experience heading',/\b(experience|employment|work history)\b/i.test(text)],['Education heading',/\beducation\b/i.test(text)],['Skills heading',/\bskills\b/i.test(text)],['Summary heading',/\b(summary|profile)\b/i.test(text)],
+  ['Dates on roles',(text.match(/\b(19|20)\d{2}\b/g)||[]).length>=2],['No first-person pronouns',pron<2,pron?pron+' found':''],
+  ['No weak openers ("responsible for", "helped")',weak.length===0,weak.length?weak.length+' bullet(s)':''],['Length 350–900 words',words>=350&&words<=900,words+' words']];
+ const kwS=kw.length?hit.length/kw.length*100:null,impact=bullets.length?Math.min(100,metric/bullets.length*100/0.6):0,fmt=checks.filter(c=>c[1]).length/checks.length*100,verbs=bullets.length?100-weak.length/bullets.length*100:50;
+ return {score:Math.round(kwS==null?(impact*.4+fmt*.4+verbs*.2):(kwS*.45+impact*.2+fmt*.25+verbs*.1)),kw,hit,kwS,impact,fmt,verbs,checks,bullets:bullets.length,metric,words}}
+const bar=(l,v)=>`<div class="bar"><span>${l}</span><div class="meter"><i style="width:${Math.round(v)}%;background:${v>=75?'var(--ok)':v>=50?'var(--warn)':'var(--red)'}"></i></div><b>${Math.round(v)}</b></div>`;
+
+/* ---------- context strip ---------- */
+function renderCtx(){const d=st.decode,kw=keywords(),txt=st.resume?resumeText(st.resume):st.src;
+ $('#ctx').innerHTML=(d?`<b>${esc(d.title||'Target job')}</b>${d.company?' at '+esc(d.company):''}`:st.jd?'<b>Job pasted</b> · decode it for a sharper score':'<b>No job yet.</b> Start at step 1.')+
+ (kw.length&&txt?`<span class="kw">${kw.slice(0,18).map(k=>`<span class="chip ${has(txt,k)?'hit':'miss'}">${esc(k)}</span>`).join('')}</span>`:'')+(st.resume?'<span class="row" style="margin-left:auto"><button class="red" id="ctxPdf" style="min-height:40px">Download PDF</button><button id="ctxDocx" style="min-height:40px">Word</button></span>':'');
+ $('#ctxPdf')&&($('#ctxPdf').onclick=()=>$('#dPdf').click());$('#ctxDocx')&&($('#ctxDocx').onclick=()=>$('#dDocx').click())}
+
+/* ---------- step 1: job ---------- */
+$('#jd').value=st.jd;
+function linkHelp(){const v=$('#jd').value.trim(),box=$('#linkBox');if(!isUrl(v)){box.style.display='none';return}
+ let host='';try{host=new URL(v).hostname.replace(/^www\./,'')}catch{}const safe=/^https:\/\//i.test(v);
+ const tip=/linkedin/.test(host)?'On LinkedIn, click "…see more" under About the job first.':/indeed/.test(host)?'On Indeed, the full description is in the right-hand panel; open the posting on its own page if you can.':'Make sure the full description is showing.';
+ box.style.display='block';box.innerHTML=`<b>Got a link to ${esc(host||'a job site')}.</b> Pages here can't open other websites, and LinkedIn and Indeed need you to be signed in, so bring the text over:<ol><li>${safe?`<a href="${esc(v)}" target="_blank" rel="noopener">Open the posting</a>`:'Open the posting'}. ${tip}</li><li>Press Ctrl+A then Ctrl+C (⌘A, ⌘C on a Mac).</li><li>Paste here, below the link. Menus and buttons in the paste are fine.</li></ol>`}
+$('#jd').oninput=e=>{st.jd=e.target.value;st.decode=null;save();linkHelp();renderCtx();renderLive()};
+function renderDecode(){const d=st.decode;if(!d)return;const L=a=>(a||[]).length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span class="small">None stated</span>';
+ const rows=[['Must-have skills',L(d.mustHave)],['Nice to have',L(d.niceToHave)],['Key responsibilities',L(d.responsibilities)],['Hiring goals',L(d.hiringGoals)],['ATS keywords',`<div class="row">${(d.keywords||[]).map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div>`],['Standout traits',L(d.traits)],['Knockout requirements',L(d.knockouts)]];
+ $('#decodeOut').innerHTML=`<div class="strip"><h2>${esc(d.title||'Decoded role')}${d.company?' <span class="small" style="font-size:16px">at '+esc(d.company)+'</span>':''}</h2><p style="margin:0 0 4px">${esc(d.summary)}</p><p class="small" style="margin:0">${[d.seniority,d.location,d.workMode].filter(Boolean).map(esc).join(' · ')}</p></div>
+ <div class="strip"><table class="stack"><thead><tr><th>What</th><th>Details</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+ ${d.redFlags?.length?`<div class="strip"><h3>Worth knowing</h3>${L(d.redFlags)}</div>`:''}
+ <div class="strip row"><button class="red" data-go="review">I have a resume: review it</button><button data-go="build">No resume: interview me</button></div>`;
+ $$('[data-go]').forEach(b=>b.onclick=()=>showView(b.dataset.go))}
+$('#decode').onclick=e=>{const v=st.jd.trim();if(!v)return toast('Paste a job link or description first');
+ const body=v.replace(/^https?:\/\/\S+\s*/i,'').trim();if(body.length<200){linkHelp();return toast(isUrl(v.split(/\s/)[0])?'Paste the posting text under the link. This page can\'t open job sites.':'That looks too short. Paste the full description.')}
+ busy(e.currentTarget,'Decoding…',async()=>{const d=await ask(`Act as a senior recruiter for this role. Analyze the job posting below. It may be a raw copy of a LinkedIn/Indeed page, so ignore navigation, ads, "similar jobs" and other clutter. Use only what the posting says; don't guess at facts it doesn't state.
+${body.slice(0,12000)}
+Return JSON only: {"title":"","company":"","location":"","workMode":"remote/hybrid/onsite or ''","seniority":"","summary":"2 sentences: the problem this hire solves and what success looks like",
+"mustHave":["required skills/qualifications"],"niceToHave":[""],"responsibilities":["top 5-8"],"hiringGoals":["what the manager needs achieved in the first 6–12 months"],
+"keywords":["20–30 exact terms an ATS and recruiter search will use: hard skills, tools, certifications, methods, title words; exact spelling; most important first"],
+"traits":["standout traits that would make a candidate memorable"],"knockouts":["hard filters: years, degree, certification, clearance, location, work authorization, licence"],"redFlags":["honest notes for the candidate, e.g. unrealistic scope or vague pay; [] if none"]}`,'complex');
+  st.decode=d;save();renderDecode();renderCtx();renderLive();$('#jst').textContent='Decoded. Next: step 2.'})};
+
+/* ---------- resume model & paper ---------- */
+const ORDER=['summary','skills','experience','projects','education','certifications'],ORDER_CY=['summary','skills','experience','education','projects','certifications'];
+const dates=e=>[e.start,e.end].filter(Boolean).join(' – ');
+function resumeText(r){if(!r)return '';const o=[r.name,[r.location,r.phone,r.email,...(r.links||[])].filter(Boolean).join(' | ')];
+ if(r.headline)o.push(r.headline);if(r.summary)o.push('','SUMMARY',r.summary);
+ if(r.skills?.length)o.push('','SKILLS',...r.skills.map(s=>(s.group?s.group+': ':'')+(s.items||[]).join(', ')));
+ if(r.experience?.length){o.push('','EXPERIENCE');r.experience.forEach(e=>{o.push([e.title,e.company,e.location,dates(e)].filter(Boolean).join(' | '));(e.bullets||[]).forEach(b=>o.push('• '+b))})}
+ if(r.projects?.length){o.push('','PROJECTS');r.projects.forEach(p=>{o.push(p.name+(p.detail?' | '+p.detail:''));(p.bullets||[]).forEach(b=>o.push('• '+b))})}
+ if(r.education?.length){o.push('','EDUCATION');r.education.forEach(e=>o.push([e.degree,e.school,e.location,e.end].filter(Boolean).join(' | ')+(e.detail?'\n'+e.detail:'')))}
+ if(r.certifications?.length)o.push('','CERTIFICATIONS',...r.certifications.map(c=>'• '+c));
+ return o.filter(x=>x!=null).join('\n')}
+const ed=(p,v,tag='span')=>`<${tag} contenteditable="plaintext-only" data-p="${p}" spellcheck="true">${mk(v)}</${tag}>`;
+function renderPaper(){const r=st.resume,P=$('#paper');P.className='paper '+($('#tpl').value||'');
+ if(!r){P.innerHTML=`<div class="empty"><div style="width:220px;margin:auto"><i style="width:60%;height:14px"></i><i style="width:80%"></i><i style="width:100%;margin-top:18px"></i><i style="width:92%"></i><i style="width:96%"></i></div><b style="color:#333">Your resume appears here</b><span>Share your resume in step 2, or answer the interviewer.</span></div>`;renderGuard();renderLive();renderCtx();return}
+ refreshNums();const cy=$('#tpl').value==='t-cyber',H=t=>`<div class="p-h">${cy?({Summary:'Professional Summary',Certifications:'Certifications and Achievements'}[t]||t):t}</div>`;
+ let h=`<div class="p-name">${ed('name',r.name||'Your Name','div')}</div><div class="p-con">${[r.location&&ed('location',r.location),r.email&&ed('email',r.email),r.phone&&ed('phone',r.phone),...(r.links||[]).map((l,i)=>ed('links.'+i,l))].filter(Boolean).join(cy?' • ':' &nbsp;|&nbsp; ')}</div>`;
+ if(r.headline)h+=`<div class="p-con" style="font-weight:700;margin-top:4px">${ed('headline',r.headline)}</div>`;
+ const items=(s,i)=>`<span contenteditable="plaintext-only" data-p="skills.${i}.items" data-list="1">${mk((s.items||[]).join(', '))}</span>`;
+ const sec={
+  summary:()=>r.summary?H('Summary')+ed('summary',r.summary,'div'):'',
+  skills:()=>!r.skills?.length?'':H('Skills')+(cy?'<ul>'+r.skills.map((s,i)=>`<li>${ed(`skills.${i}.group`,s.group)}: ${items(s,i)}</li>`).join('')+'</ul>':r.skills.map((s,i)=>`<div><b>${ed(`skills.${i}.group`,s.group)}:</b> ${items(s,i)}</div>`).join('')),
+  experience:()=>!r.experience?.length?'':H('Experience')+r.experience.map((e,i)=>`<div class="p-e"><div class="p-top"><b>${ed(`experience.${i}.title`,e.title)}</b><span>${ed(`experience.${i}.start`,e.start)} – ${ed(`experience.${i}.end`,e.end)}</span></div><div class="p-sub">${ed(`experience.${i}.company`,e.company)}<span>${ed(`experience.${i}.location`,e.location)}</span></div><ul>${(e.bullets||[]).map((b,j)=>ed(`experience.${i}.bullets.${j}`,b,'li')).join('')}</ul></div>`).join(''),
+  projects:()=>!r.projects?.length?'':H(cy?'Academic Projects':'Projects')+r.projects.map((p,i)=>`<div class="p-e"><div class="p-top"><b>${ed(`projects.${i}.name`,p.name)}</b><span>${ed(`projects.${i}.detail`,p.detail)}</span></div><ul>${(p.bullets||[]).map((b,j)=>ed(`projects.${i}.bullets.${j}`,b,'li')).join('')}</ul></div>`).join(''),
+  education:()=>!r.education?.length?'':H('Education')+r.education.map((e,i)=>`<div class="p-e"><div class="p-top"><b>${ed(`education.${i}.degree`,e.degree)}</b><span>${ed(`education.${i}.end`,e.end)}</span></div><div class="p-sub">${ed(`education.${i}.school`,e.school)}<span>${ed(`education.${i}.location`,e.location)}</span></div>${e.detail?ed(`education.${i}.detail`,e.detail,'div'):''}</div>`).join(''),
+  certifications:()=>!r.certifications?.length?'':H('Certifications')+'<ul>'+r.certifications.map((c,i)=>ed('certifications.'+i,c,'li')).join('')+'</ul>'};
+ (cy?ORDER_CY:ORDER).forEach(k=>h+=sec[k]());
+ P.innerHTML=h;renderGuard();renderLive();renderCtx()}
+$('#paper').addEventListener('input',e=>{const el=e.target.closest('[data-p]');if(!el||!st.resume)return;const ks=el.dataset.p.split('.');let o=st.resume;ks.slice(0,-1).forEach(k=>o=o[k]);const v=el.textContent.trim();o[ks.at(-1)]=el.dataset.list?v.split(/\s*,\s*/).filter(Boolean):v;save()});
+$('#paper').addEventListener('focusout',e=>{const el=e.target.closest('[data-p]');if(!el)return;st.edits+='\n'+el.textContent.replace(/\[[^\]]*\]/g,'');save();renderPaper()});
+$('#tpl').value=LS.get('tpl2','t-cyber');$('#tpl').onchange=e=>{LS.set('tpl2',e.target.value);renderPaper()};
+function renderLive(){if(!st.resume){$('#live').innerHTML='<p class="small" style="margin:0">Your live ATS score against the job shows here.</p>';return}const a=ats(resumeText(st.resume)),fails=a.checks.filter(c=>!c[1]);
+ $('#live').innerHTML=`<div class="score"><div class="big" style="font-size:56px">${a.score}<small>/100</small></div><div class="bars">${a.kwS!=null?bar('Keyword match',a.kwS):''}${bar('Quantified',a.impact)}${bar('ATS format',a.fmt)}</div></div><p class="small" style="margin:10px 0 0">${a.metric}/${a.bullets} bullets carry a real number.${fails.length?' To fix: '+fails.map(c=>esc(c[0])+(c[2]?' ('+esc(c[2])+')':'')).join('; ')+'.':' All format checks pass.'}</p>`}
+
+/* ---------- step 2: review ---------- */
+$('#rtext').value=st.src;let pages=0;
+function parseTest(text){const g=re=>(text.match(re)||[])[0]||'';const first=text.split('\n').map(s=>s.trim()).find(Boolean)||'';
+ const secs=['Summary','Profile','Skills','Experience','Employment','Projects','Education','Certifications'].filter(s=>new RegExp('^\\s*'+s,'im').test(text));
+ const rows=[['Name',/^[A-Za-z][A-Za-z'.-]+(\s[A-Za-z'.-]+){1,3}$/.test(first)?first:''],['Email',g(/[\w.+-]+@[\w-]+\.[\w.]+/)],['Phone',g(/\+?\d[\d\s().-]{8,}\d/)],['LinkedIn',g(/linkedin\.com\/in\/[\w-]+/i)],['Sections found',secs.join(', ')],['Date ranges',String((text.match(/(19|20)\d{2}\s*[-–—]\s*(?:[A-Z][a-z]{2,8}\.?\s)?((19|20)\d{2}|Present|Current)/gi)||[]).length)],['Pages',pages?String(pages):'—']];
+ $('#parse').innerHTML='<h3>ATS parse test</h3><p class="small">What a parser pulled from your text. A blank field means an ATS will likely miss it too.</p>'+rows.map(([k,v])=>`<div class="chk"><i class="${v&&v!=='0'?'g':'r'}">${v&&v!=='0'?'✓':'✗'}</i><span><b>${k}:</b> ${esc(v||'not detected')}</span></div>`).join('')+(text.length<400?'<p class="r small">Very little text extracted. If this is a scanned or image-based PDF, most ATSs will read it as almost empty.</p>':'')}
+function quick(){const text=$('#rtext').value;if(!text.trim())return;parseTest(text);const a=ats(text);
+ $('#rep').innerHTML=`<div class="strip" id="scoreBox"><div class="score"><div class="big">${a.score}<small>/100</small></div><div><h2>${a.score>=80?'Strong. Fine-tune and send.':a.score>=60?'Close. A few fixes will lift it.':'Likely filtered out. Fix the red items first.'}</h2><p class="small">Instant ATS check${a.kwS==null?'. Decode a job in step 1 to score keywords':''}.</p></div></div><div class="bars" style="margin-top:12px">${a.kwS!=null?bar('Keyword match',a.kwS):''}${bar('Quantified',a.impact)}${bar('ATS format',a.fmt)}${bar('Strong verbs',a.verbs)}</div></div>
+ <div class="strip"><h3>ATS checks</h3>${a.checks.map(c=>`<div class="chk"><i class="${c[1]?'g':'r'}">${c[1]?'✓':'✗'}</i><span>${esc(c[0])}${c[2]?' · '+esc(c[2]):''}</span></div>`).join('')}</div>
+ ${a.kw.length?`<div class="strip"><h3>Job keywords in your resume (${a.hit.length}/${a.kw.length})</h3><div class="row">${a.kw.map(k=>`<span class="chip ${a.hit.includes(k)?'hit':'miss'}">${esc(k)}</span>`).join('')}</div><p class="small">Red terms are missing. Add them only if you've actually done them.</p></div>`:''}<div id="deep"></div>`;
+ if(st.review)renderReview(st.review)}
+$('#rtext').oninput=e=>{st.src=e.target.value;st.review=null;save();clearTimeout(quick.t);quick.t=setTimeout(()=>{quick();renderCtx()},400)};
+const rf=async f=>{if(!f)return;$('#rst').innerHTML=spin('Reading…');try{const o=await readFile(f);pages=o.pages||0;$('#rtext').value=o.text;st.src=o.text;st.review=null;save();$('#rst').textContent=f.name;quick();renderCtx()}catch(e){$('#rst').textContent=e.message}};
+$('#pick').onclick=()=>$('#file2').click();$('#file2').onchange=e=>{rf(e.target.files[0]);e.target.value=''};
+const dz=$('#drop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');rf(e.dataTransfer.files[0])};
+const L=a=>`<ul class="list">${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function renderReview(v){$('#scoreBox').outerHTML=`<div class="strip" id="scoreBox"><div class="score"><div class="big">${Math.round(+v.score||0)}<small>/100</small></div><div><h2>${esc(v.verdict)}</h2><p class="small"><b>First 7 seconds:</b> ${esc(v.sevenSecond)}</p></div></div><div class="bars" style="margin-top:12px">${Object.entries(v.sub||{}).map(([k,n])=>bar(esc(k),+n||0)).join('')}</div></div>`;
+ $('#deep').innerHTML=`<div class="strip"><h3>Top fixes</h3>${L(v.topFixes)}</div>
+ ${v.knockouts?.length?`<div class="strip"><h3>Knockout requirements</h3>${v.knockouts.map(k=>`<div class="chk"><i class="${k.met==='yes'?'g':k.met==='no'?'r':'w'}">${k.met==='yes'?'✓':k.met==='no'?'✗':'?'}</i><span>${esc(k.req)}${k.note?' · <span class="small">'+esc(k.note)+'</span>':''}</span></div>`).join('')}</div>`:''}
+ <div class="strip"><h3>Keywords</h3><div class="row">${(v.keywords?.matched||[]).map(k=>`<span class="chip hit">${esc(k)}</span>`).join('')}${(v.keywords?.missing||[]).map(k=>`<span class="chip miss">${esc(k)}</span>`).join('')}</div><p class="small">Red: in the posting, not in your resume. "Fix & tailor" asks you about these. It never adds them for you.</p></div>
+ <div class="strip"><h3>Bullet rewrites (action + task + result)</h3>${(v.rewrites||[]).map(w=>`<div class="rw"><s>${esc(w.before)}</s><b>${esc(w.after)}</b><em>${esc(w.why)}</em></div>`).join('')}</div>
+ ${v.redFlags?.length?`<div class="strip"><h3 class="r">Red flags</h3>${L(v.redFlags)}</div>`:''}
+ ${v.interviewRisks?.length?`<div class="strip"><h3>Expect these interview questions</h3>${L(v.interviewRisks)}</div>`:''}
+ <div class="strip row"><button class="red" id="fix2">Fix & tailor it now</button></div>`;$('#fix2').onclick=e=>tailor(e.currentTarget)}
+$('#run').onclick=e=>{if(!st.src.trim())return toast('Share your resume first');if(!st.jd.trim())toast('Tip: add the job in step 1 for a targeted review');quick();
+ busy(e.currentTarget,'Reviewing…',async()=>{const v=await ask(`You are simultaneously (a) an enterprise ATS (Workday/Greenhouse/Taleo/iCIMS parsing and keyword ranking), (b) a senior recruiter doing a 7-second skim and (c) the hiring manager. Review the resume against the job with blunt, specific honesty.
+${job()}
+RESUME:
+${st.src.slice(0,14000)}
+${RULES}
+${TRUTH}
+Rewrites must keep every fact true; use [ADD METRIC] where a number is needed but not given.
+Return JSON only: {"score":0-100,"verdict":"one-sentence recruiter verdict","sevenSecond":"what stands out in the first 7 seconds",
+"sub":{"Keyword match":0-100,"Impact & metrics":0-100,"Relevance to role":0-100,"Clarity & brevity":0-100,"ATS format":0-100},
+"keywords":{"matched":["exact posting terms present"],"missing":["important posting terms absent"]},
+"knockouts":[{"req":"","met":"yes|no|unclear","note":""}],
+"topFixes":["5 highest-leverage changes, most important first, concrete"],"redFlags":[""],
+"rewrites":[{"before":"exact weak line","after":"action + task + result rewrite","why":""}],"interviewRisks":[""]}
+Give 5–8 rewrites of the weakest lines.`,'complex');st.review=v;save();renderReview(v)})};
+$('#fixB').onclick=e=>{if(!st.src.trim())return toast('Share your resume first');tailor(e.currentTarget)};
+$('#noRes').onclick=e=>{e.preventDefault();showView('build')};
+async function tailor(btn){await busy(btn,'Rewriting with your facts only…',async()=>{
+ const out=await ask(`You are a top resume writer and ATS specialist. Rewrite the candidate's resume for this job.
+${job()}
+${source()}
+${st.review?'REVIEW FINDINGS: '+JSON.stringify({topFixes:st.review.topFixes,missing:st.review.keywords?.missing}):''}
+${TRUTH}
+${RULES}
+${SCHEMA}
+Improve the summary, every experience bullet (action + task + result, concise, relevant to the posting) and the skills section (posting's exact spelling for skills the candidate shows). Reorder by relevance. Cut what doesn't help.
+Return JSON only: {"resume":{…},"changes":["what you changed"],"questions":["up to 6 short, specific questions asking the candidate for the real numbers behind [ADD METRIC] and whether they have experience with key missing keywords"],"gaps":["posting requirements not evidenced in SOURCE"]}`,'complex');
+ if(!out?.resume)throw{message:'No resume came back. Try again.'};st.resume=out.resume;
+ st.chat.push({r:'sys',t:`Rewrote your resume for ${st.decode?.title||'the job'} using only your facts.`});
+ st.chat.push({r:'ai',t:`Done. Your resume is on the right. Download it any time with the red Download PDF button at the top of the page.\n\nWhat changed:\n${(out.changes||[]).map(c=>'• '+c).join('\n')}\n\nTo finish, I need real facts from you. Answer any of these, or say "don't know":\n${(out.questions||[]).map((q,i)=>`${i+1}. ${q}`).join('\n')}${out.gaps?.length?`\n\nNot in your resume (only added if you confirm real experience): ${out.gaps.join('; ')}`:''}`});
+ save();renderPaper();renderChat();showView('build')})}
+
+/* ---------- step 3: interviewer ---------- */
+const OPEN="I'm your interviewer. I'll ask one question at a time and build your resume on the right using only what you tell me. Nothing invented.\n\nIf you have a resume, share it in step 2 and choose \"Fix & tailor it\". Otherwise, let's start: what's your full name, city, phone, email and LinkedIn URL?";
+function renderChat(){const c=$('#chat');c.innerHTML=[{r:'ai',t:OPEN},...st.chat].map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join('');c.scrollTop=c.scrollHeight}
+async function turn(text){const b=[$('#send'),$('#skip')];b.forEach(x=>x.disabled=true);$('#st').innerHTML=spin('Writing…');st.chat.push({r:'me',t:text});renderChat();
+ try{const tr=st.chat.slice(-40).map(m=>(m.r==='me'?'CANDIDATE: ':m.r==='ai'?'INTERVIEWER: ':'NOTE: ')+m.t).join('\n');
+  const out=await ask(`You are the world's best recruiter and resume writer, running a structured intake interview and keeping the candidate's ATS resume up to date.
+${job()}
+${source()}
+${TRUTH}
+${RULES}
+${SCHEMA}
+CURRENT RESUME: ${JSON.stringify(st.resume||EMPTY)}
+TRANSCRIPT:
+${tr}
+Now:
+1. Fold the candidate's latest answer into the resume. If they gave a real number for an [ADD METRIC], replace the placeholder. If they said they don't know, rewrite that bullet without a number and remove the placeholder. If they confirmed experience with a missing keyword, add it truthfully in their words.
+2. Ask the single most valuable next question to close the biggest gap against the job. Order: contact → each role (title, company, dates, scope) → real results ("how many / how much / how fast / compared to what?") → posting keywords they may have (ask honestly; "no" is fine) → projects, certifications, education. Under 70 words; acknowledge briefly, then ask. Offer 2–3 example answer shapes in brackets if it helps.
+3. coverage 0–100 = how complete and job-ready the resume is.
+Return JSON only: {"reply":"","resume":{…},"coverage":0}`);
+  if(out?.resume)st.resume=out.resume;st.cov=Math.max(0,Math.min(100,+out.coverage||st.cov||0));st.chat.push({r:'ai',t:out.reply||'Got it. What else?'});save();renderPaper()}
+ catch(e){st.chat.push({r:'sys',t:'Error: '+(e?.message||'request failed')})}
+ b.forEach(x=>x.disabled=false);$('#st').textContent=st.cov?st.cov+'% complete':'';renderChat()}
+$('#send').onclick=()=>{const v=$('#ans').value.trim();if(!v)return $('#ans').focus();$('#ans').value='';turn(v)};
+$('#ans').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('#send').click()};
+$('#skip').onclick=()=>turn("I don't know that one / I don't have it. Don't make anything up; move on.");
+$('#dlgc').onclick=()=>$('#dlg').close();
+const modal=h=>{$('#dlgb').innerHTML=h;$('#dlg').showModal()};
+$('#reset').onclick=()=>{modal('<h2>Start over?</h2><p>This clears the job, your resume, the interview and the review on this device. Saved versions are kept.</p><div class="row"><button class="red" id="yes">Clear everything</button></div>');$('#yes').onclick=()=>{st=fresh();save();$('#jd').value='';$('#rtext').value='';$('#decodeOut').innerHTML='';renderAll();$('#dlg').close();showView('job')}};
+$('#polish').onclick=e=>{if(!st.resume)return toast('Build or import a resume first');busy(e.currentTarget,'Tailoring…',async()=>{
+ const out=await ask(`You are a top resume writer. Final tailoring pass for the job.
+${job()}
+${source()}
+RESUME: ${JSON.stringify(st.resume)}
+${TRUTH}
+${RULES}
+${SCHEMA}
+Tighten every bullet to action + task + result (≤ 22 words, impact first), reorder by relevance to the posting, align headline, summary and skills wording to the posting's exact terms only where SOURCE supports it, cut filler. Keep existing [ADD METRIC] placeholders unless SOURCE now has the number.
+Return JSON only: {"resume":{…},"changes":[""],"gaps":[""]}`,'complex');
+ if(!out?.resume)throw{message:'Nothing came back. Try again.'};st.resume=out.resume;save();renderPaper();
+ modal(`<h2>Tailored for ${esc(st.decode?.title||'the job')}</h2><h3 style="margin-top:12px">What changed</h3>${L(out.changes)}${out.gaps?.length?`<h3 style="margin-top:12px">Gaps, not added</h3>${L(out.gaps)}<p class="small">If you truly have this experience, tell the interviewer and it'll be added in your words.</p>`:''}`)})};
+$('#lkd').onclick=e=>{if(!st.resume)return toast('Build or import a resume first');busy(e.currentTarget,'Writing…',async()=>{
+ const k=await ask(`You are a LinkedIn profile strategist who knows how LinkedIn Recruiter search ranks profiles. Write this candidate's LinkedIn copy for the target job.
+${job()}
+RESUME: ${JSON.stringify(st.resume)}
+${TRUTH} Leave out any line that still contains [ADD METRIC].
+Headline ≤ 220 chars: "Title | specialty | specialty | proof point" using searchable title words. About: 1,200–1,900 characters, first person, a hook in the first 2 lines (shown before "see more"), 2–3 real results, "Core skills: …" line, a closing invitation to connect. 5 skills to pin (LinkedIn's exact skill names). One description per role (2–4 lines). 5 "open to work" job titles.
+Return JSON only: {"headline":"","about":"","skills":[""],"titles":[""],"experience":[{"role":"","text":""}],"tips":[""]}`,'complex');
+ const blk=(t,v)=>`<h3>${t}</h3><div class="kit">${esc(v)}</div>`;
+ modal(`<h2>LinkedIn kit</h2><p class="small">Paste each block into your profile. Upload the PDF under Featured and use it for Easy Apply.</p>${blk(`Headline (${(k.headline||'').length}/220)`,k.headline)}${blk(`About (${(k.about||'').length}/2600)`,k.about)}${blk('Skills to pin',(k.skills||[]).join(' · '))}${blk('Open to work: job titles',(k.titles||[]).join(' · '))}${(k.experience||[]).map(x=>blk(esc(x.role),x.text)).join('')}${k.tips?.length?'<h3>Profile tips</h3>'+L(k.tips):''}<div class="row" style="margin-top:10px"><button id="cpk">Copy all</button></div>`);
+ $('#cpk').onclick=()=>copy($('#dlgb').innerText)})};
+const renderVers=()=>{$('#vers').innerHTML='<option value="">Saved versions…</option>'+versions.map((v,i)=>`<option value="${i}">${esc(v.label)}</option>`).join('')};
+$('#saveV').onclick=()=>{if(!st.resume)return toast('Nothing to save yet');const d=new Date(),label=(st.decode?.title||'General')+(st.decode?.company?' @ '+st.decode.company:'')+' · '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'});versions.unshift({label,state:structuredClone(st)});versions=versions.slice(0,15);LS.set('versions',versions);renderVers();toast('Saved: '+label)};
+$('#vers').onchange=e=>{const v=versions[e.target.value];if(!v)return;st=Object.assign(fresh(),structuredClone(v.state));save();$('#jd').value=st.jd;$('#rtext').value=st.src;renderAll();toast('Loaded '+v.label);e.target.value=''};
+
+/* ---------- exports ---------- */
+let DL=null;(async()=>{if(HOSTED){DL={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};return}try{DL=await window.claude?.use('downloads')}catch{}})();
+const fname=ext=>((st.resume?.name||'Resume').replace(/[^\w ]/g,'').trim().replace(/\s+/g,'_')+'_Resume'+(st.decode?.title?'_'+st.decode.title.replace(/[^\w ]/g,'').trim().replace(/\s+/g,'_').slice(0,40):''))+'.'+ext;
+async function give(name,data){if(!DL)return toast('Downloads are not available here. Use Copy text.');try{await DL.save({filename:name,data});toast('Saved '+name)}catch(e){toast(e.code==='declined'?'Download cancelled':'Download failed: '+(e.message||e.code))}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('Copy blocked. Select the text and copy it manually.')}}
+function gate(go){if(!st.resume)return toast('Build or import a resume first');const g=guard();if(!g.ph&&!g.uv.length&&!g.ent.length)return go();
+ modal(`<h2>Not ready to send yet</h2><p>${g.ph?`<b>${g.ph}</b> [ADD METRIC] placeholder(s) are still on the page. `:''}${g.uv.length||g.ent.length?'Some numbers or names aren\'t found in your own words. ':''}Recruiters will see these as-is.</p><div class="row"><button class="red" id="gFix">Go fix them</button><button id="gAny">Download anyway</button></div>`);
+ $('#gFix').onclick=()=>{$('#dlg').close();$('#guard').scrollIntoView({behavior:'smooth',block:'center'})};$('#gAny').onclick=()=>{$('#dlg').close();go()}}
+$('#cp').onclick=()=>gate(()=>copy(resumeText(st.resume)));
+$('#dTxt').onclick=()=>gate(()=>give(fname('txt'),resumeText(st.resume)));
+const asc=s=>String(s||'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/•/g,'-').replace(/[^\x20-\xFF]/g,'');
+$('#dPdf').onclick=()=>gate(async()=>{try{await load(CD+'jspdf/2.5.1/jspdf.umd.min.js')}catch(e){return toast(e.message)}
+ const r=st.resume,tp=$('#tpl').value,cy=tp==='t-cyber',F=tp?'times':'helvetica',doc=new jspdf.jsPDF({unit:'pt',format:'letter'});
+ doc.setProperties({title:(r.name||'')+' Resume',subject:st.decode?.title||'Resume',author:r.name||'',keywords:keywords().join(', ')});
+ const M=cy?54:50,W=612-2*M,BS=cy?11:10,LH=BS*1.3;let y=M;const need=h=>{if(y+h>792-M){doc.addPage();y=M}};
+ const txt=(s,size,style='normal',c,j)=>{doc.setFont(F,style);doc.setFontSize(size);const ls=doc.splitTextToSize(asc(s),W);need(ls.length*size*1.3);doc.text(ls,c?306:M,y+size*.9,j?{align:'justify',maxWidth:W}:{align:c?'center':'left'});y+=ls.length*size*1.3};
+ const two=(l,rt,size,s1='bold',s2='normal')=>{need(size*1.35);doc.setFontSize(size);doc.setFont(F,s2);const rw=rt?doc.getTextWidth(asc(rt)):0;if(rt)doc.text(asc(rt),M+W,y+size*.9,{align:'right'});doc.setFont(F,s1);const ls=doc.splitTextToSize(asc(l),W-rw-12);doc.text(ls,M,y+size*.9);y+=ls.length*size*1.3};
+ const NM={Summary:'Professional Summary',Certifications:'Certifications and Achievements',Projects:'Academic Projects'};
+ const H=t=>{if(cy){y+=10;need(34);const s=asc((NM[t]||t).toUpperCase());doc.setFont(F,'bold');doc.setFontSize(12);doc.text(s,M,y+11);doc.setLineWidth(.8);doc.line(M,y+13.2,M+doc.getTextWidth(s),y+13.2);y+=20;return}
+  y+=7;need(30);txt(t.toUpperCase(),10.5,'bold');doc.setLineWidth(.8);doc.line(M,y+1,M+W,y+1);y+=5};
+ const bul=b=>{doc.setFont(F,'normal');doc.setFontSize(BS);const ls=doc.splitTextToSize(asc(b),W-16);need(ls.length*LH);doc.circle(M+5,y+BS*.55,1.3,'F');doc.text(ls,M+16,y+BS*.9);y+=ls.length*LH+1.5};
+ const contact=(parts,size)=>{doc.setFont(F,'normal');doc.setFontSize(size);parts=parts.map(asc);const gap=16,wd=x=>doc.getTextWidth(x);let lines=[[]],lw=0;
+  parts.forEach(x=>{const w=wd(x)+(lines.at(-1).length?gap:0);if(lw+w>W&&lines.at(-1).length){lines.push([]);lw=0}lines.at(-1).push(x);lw+=wd(x)+(lines.at(-1).length>1?gap:0)});
+  lines.forEach(L=>{const tot=L.reduce((a,x)=>a+wd(x),0)+gap*(L.length-1);let x=306-tot/2;need(size*1.4);L.forEach((t,i)=>{doc.text(t,x,y+size*.9);x+=wd(t);if(i<L.length-1){doc.circle(x+gap/2,y+size*.6,1.1,'F');x+=gap}});y+=size*1.4})};
+ txt(cy?(r.name||'Your Name').toUpperCase():(r.name||'Your Name'),cy?18:19,'bold',1);y+=3;
+ const cparts=[r.location,r.email,r.phone,...(r.links||[])].filter(Boolean);cy?contact(cparts,10.5):txt(cparts.join('  |  '),9.5,'normal',1);
+ if(r.headline){y+=2;txt(r.headline,BS,'bold',1)}
+ const out={
+  summary:()=>{if(r.summary){H('Summary');txt(r.summary,BS,'normal',0,cy)}},
+  skills:()=>{if(r.skills?.length){H('Skills');r.skills.forEach(s=>{const v=(s.group?s.group+': ':'')+(s.items||[]).join(', ');cy?bul(v):txt(v,BS)})}},
+  experience:()=>{if(r.experience?.length){H('Experience');r.experience.forEach(e=>{if(cy){two(e.title,dates(e),BS,'bold','italic');txt([e.company,e.location].filter(Boolean).join(', '),BS,'bold');y+=3}else{two(e.title,dates(e),10.5);two(e.company,e.location||'',10,'italic','italic')}(e.bullets||[]).forEach(bul);y+=cy?8:5})}},
+  projects:()=>{if(r.projects?.length){H('Projects');r.projects.forEach(p=>{two(p.name,p.detail||'',cy?BS:10.5,'bold',cy?'italic':'normal');(p.bullets||[]).forEach(bul);y+=5})}},
+  education:()=>{if(r.education?.length){H('Education');r.education.forEach(e=>{if(cy){two(e.degree,e.end||'',BS,'bold','italic');txt([e.school,e.location].filter(Boolean).join(', '),BS)}else{two(e.degree,e.end||'',10.5);two(e.school,e.location||'',10,'italic','italic')}if(e.detail)txt(e.detail,BS);y+=5})}},
+  certifications:()=>{if(r.certifications?.length){H('Certifications');r.certifications.forEach(bul)}}};
+ (cy?ORDER_CY:ORDER).forEach(k=>out[k]());
+ give(fname('pdf'),doc.output('blob'))});
+$('#dDocx').onclick=()=>gate(async()=>{try{await load(CD+'jszip/3.10.1/jszip.min.js')}catch(e){return toast(e.message)}
+ const r=st.resume,tp=$('#tpl').value,cy=tp==='t-cyber',font=cy?'Times New Roman':tp?'Georgia':'Arial',SZ=cy?22:21;
+ const run=(t,o='')=>`<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/><w:sz w:val="${SZ}"/>${o}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r>`;
+ const p=(runs,pp='')=>`<w:p><w:pPr><w:spacing w:after="40"/>${pp}</w:pPr>${runs}</w:p>`;
+ const two=(l,rt,o='<w:b/>',o2='')=>p(run(l,o)+(rt?'<w:r><w:tab/></w:r>'+run(rt,o2):''),'<w:tabs><w:tab w:val="right" w:pos="10080"/></w:tabs>');
+ const NM={Summary:'Professional Summary',Certifications:'Certifications and Achievements',Projects:'Academic Projects'};
+ const H=t=>cy?`<w:p><w:pPr><w:spacing w:before="240" w:after="100"/></w:pPr>${run((NM[t]||t).toUpperCase(),'<w:b/><w:u w:val="single"/><w:sz w:val="24"/>')}</w:p>`
+  :`<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="000000"/></w:pBdr><w:spacing w:before="200" w:after="80"/></w:pPr>${run(t.toUpperCase(),'<w:b/>')}</w:p>`;
+ const bl=t=>p(run('•\t')+run(t),'<w:tabs><w:tab w:val="left" w:pos="300"/></w:tabs><w:ind w:left="300" w:hanging="300"/>');
+ let b=p(run(cy?(r.name||'Your Name').toUpperCase():(r.name||'Your Name'),'<w:b/><w:sz w:val="36"/>'),'<w:jc w:val="center"/>')+p(run([r.location,r.email,r.phone,...(r.links||[])].filter(Boolean).join(cy?' • ':'  |  ')),'<w:jc w:val="center"/>');
+ if(r.headline)b+=p(run(r.headline,'<w:b/>'),'<w:jc w:val="center"/>');
+ const out={
+  summary:()=>r.summary?H('Summary')+p(run(r.summary),cy?'<w:jc w:val="both"/>':''):'',
+  skills:()=>!r.skills?.length?'':H('Skills')+r.skills.map(s=>cy?bl((s.group?s.group+': ':'')+(s.items||[]).join(', ')):p((s.group?run(s.group+': ','<w:b/>'):'')+run((s.items||[]).join(', ')))).join(''),
+  experience:()=>!r.experience?.length?'':H('Experience')+r.experience.map(e=>(cy?two(e.title,dates(e),'<w:b/>','<w:i/>')+p(run([e.company,e.location].filter(Boolean).join(', '),'<w:b/>')):two(e.title,dates(e))+two(e.company,e.location,'<w:i/>','<w:i/>'))+(e.bullets||[]).map(bl).join('')).join(''),
+  projects:()=>!r.projects?.length?'':H('Projects')+r.projects.map(q=>two(q.name,q.detail,'<w:b/>',cy?'<w:i/>':'')+(q.bullets||[]).map(bl).join('')).join(''),
+  education:()=>!r.education?.length?'':H('Education')+r.education.map(e=>(cy?two(e.degree,e.end,'<w:b/>','<w:i/>')+p(run([e.school,e.location].filter(Boolean).join(', '))):two(e.degree,e.end)+two(e.school,e.location,'<w:i/>','<w:i/>'))+(e.detail?p(run(e.detail)):'')).join(''),
+  certifications:()=>!r.certifications?.length?'':H('Certifications')+r.certifications.map(bl).join('')};
+ (cy?ORDER_CY:ORDER).forEach(k=>b+=out[k]());
+ const z=new JSZip(),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ z.file('[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file('word/document.xml',X+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1000" w:right="1080" w:bottom="1000" w:left="1080" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+ give(fname('docx'),await z.generateAsync({type:'blob'}))});
+
+/* ---------- practice ---------- */
+let pc=LS.get('pchat',[]),pq='';
+const renderP=()=>{const c=$('#pchat');c.innerHTML=(pc.length?pc:[{r:'ai',t:'Pick a question type and tap New question. I interview like the hiring manager for the decoded job, then score your answer.'}]).map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join('');c.scrollTop=c.scrollHeight;pq=[...pc].reverse().find(m=>m.q)?.t||''};
+$('#pstart').onclick=e=>busy(e.currentTarget,'',async()=>{const o=await ask(`You are the hiring manager for this job. ${job()}\nCANDIDATE RESUME: ${(resumeText(st.resume)||st.src).slice(0,6000)}\nAsk ONE realistic ${$('#qtype').value} interview question that probes this resume against this job. Don't repeat: ${pc.filter(m=>m.q).map(m=>m.t).slice(-8).join(' | ')}\nReturn JSON only: {"question":""}`,'quick');pc.push({r:'ai',t:o.question,q:1});LS.set('pchat',pc.slice(-60));renderP();$('#pans').focus()});
+$('#psend').onclick=e=>{const a=$('#pans').value.trim();if(!pq)return toast('Get a question first');if(!a)return $('#pans').focus();
+ busy(e.currentTarget,'Scoring…',async()=>{const f=await ask(`You are an elite interview coach and the hiring manager. ${job()}\nQUESTION: ${pq}\nCANDIDATE ANSWER: ${a}\nScore strictly. The model answer may use ONLY facts in the candidate's answer or resume (${(resumeText(st.resume)||st.src).slice(0,4000)}), with [placeholders] where a real detail is missing.\nReturn JSON only: {"score":1-10,"sub":{"Structure (STAR)":1-10,"Specifics & ownership":1-10,"Result & impact":1-10,"Role fit":1-10},"strengths":[""],"improve":[""],"better":"≤150 words","followUp":""}`);
+  pc.push({r:'me',t:a},{r:'ai',t:`${f.score}/10. Follow-up: ${f.followUp}`,q:1});$('#pans').value='';LS.set('pchat',pc.slice(-60));renderP();
+  $('#pfb').innerHTML=`<div class="strip"><div class="score"><div class="big">${+f.score||0}<small>/10</small></div><div class="bars">${Object.entries(f.sub||{}).map(([k,n])=>bar(esc(k),(+n||0)*10)).join('')}</div></div></div><div class="strip"><h3 class="g">What worked</h3>${L(f.strengths)}</div><div class="strip"><h3 class="r">Improve</h3>${L(f.improve)}</div><div class="strip"><h3>Stronger answer</h3><div class="kit">${esc(f.better)}</div></div>`})};
+
+/* ---------- tabs & init ---------- */
+const VIEWS=['job','review','build','practice'];
+function showView(v){$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo({top:0})}
+$$('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))showView(h)});
+function renderAll(){linkHelp();if(st.decode)renderDecode();renderPaper();renderChat();renderVers();renderP();$('#parse').innerHTML='<h3>ATS parse test</h3><p class="small">Load a resume to see what a parser extracts.</p>';$('#rep').querySelector('#deep')&&($('#deep').innerHTML='');if(st.src)quick()}
+renderAll();const h0=location.hash.slice(1);showView(VIEWS.includes(h0)?h0:st.resume?'build':st.decode?'review':'job');
+}
+</script></body></html>
