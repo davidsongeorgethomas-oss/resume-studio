@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (2026-12-09)
+
+### Operations
+- `scripts/smoke.sh`: checks that every page returns 200, that private files return 404, that the live title matches the local `index.html`, that `/api/ask` answers, and that other origins are refused.
+- `scripts/deploy.sh` now stops when a Vercel deploy fails and runs the smoke test afterwards, because a failed deploy leaves the old version live and looks fine.
+- Docs: README design section and deploy rules, ARCHITECTURE updated for the new home page, OPERATIONS troubleshooting rows and an incident log.
+
 ## 1.1.0 (2026-12-08)
 
 ### Redesign

@@ -39,7 +39,7 @@ One self-contained HTML document (≈480 lines). Its script is wrapped in a bloc
 const HOSTED = !window.claude && !/claudeusercontent\.com$|claude\.ai$/.test(location.hostname);
 ```
 
-- **Hosted (the website):** `ask()` POSTs `{prompt, tier}` to `/api/ask`, then parses the JSON text. Downloads use a normal `<a download>`. The light theme is forced.
+- **Hosted (the website):** `ask()` POSTs `{prompt, tier}` to `/api/ask`, then parses the JSON text. Downloads use a normal `<a download>`. The light theme is forced (`data-theme=light`).
 - **Artifact (claude.ai):** `ask()` uses `window.claude.use('sample').json(prompt, {modelTier: tier})` (the viewer's own Claude). Downloads go through `window.claude.use('downloads')`.
 
 Tiers map to effort on the server: `quick → low`, `default → medium`, `complex → high`.
@@ -123,5 +123,8 @@ The fixed system prompt limits the endpoint to resume, job and interview tasks a
 
 ## Website pages
 
-- **`index.html`:** a light "recruiter's desk" design. Manila `#f4eddd`, ink `#1b1f24`, highlighter `#ffe14a`, red pen `#d7263d`, sage `#2f7d4f`; Schibsted Grotesk and Inter. The animated hero highlights keywords and draws a red-pen circle; sections fade in on scroll (IntersectionObserver); both are disabled under `prefers-reduced-motion`. It also carries SEO and Open Graph meta tags and JSON-LD `WebApplication` data.
-- **Icons:** inline SVG in the Lucide style (24px, 2px stroke). Ideas came from motion-primitives and magicui (highlighter), AOS (reveal) and shadcn/Radix (accessible disclosure and focus), all re-implemented without dependencies.
+- **`index.html`:** a clean, product-led page (see [DESIGN.md](../DESIGN.md)). The hero is an HTML replica of the app (not an image), so it stays sharp and accessible: it has `role="img"` and a text label, and its inner parts are `aria-hidden`. On load it plays once (IntersectionObserver, threshold 0.12): keyword rows go from pending to final, the score counts to 78 with a quartic ease-out (clamped to 0–1), and highlights sweep via `background-size`. A timeout forces the final state after 1.4s in case `requestAnimationFrame` stalls. The finished state is the default HTML, so no-JS and reduced-motion visitors see it immediately.
+- **How it works:** a WAI-ARIA tablist (click, arrow keys, Home/End) whose panels crossfade with opacity, a 3px blur and a 6px lift in 220ms; inactive panels get `hidden` after the transition.
+- **FAQ:** native `<details>`, with height animation through `interpolate-size` and `::details-content` where supported.
+- **Icons:** one inline `<svg>` sprite of `<symbol>`s in the Lucide style (24px grid, 1.75px stroke), used with `<use href>`. No icon font, emoji or glyphs.
+- **Fonts:** Geist and Geist Mono from Google Fonts with `display=swap`.

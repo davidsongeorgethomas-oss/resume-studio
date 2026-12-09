@@ -29,16 +29,18 @@ Redeploy after changing variables.
 ## Deploy
 
 ```bash
-bash scripts/deploy.sh      # python scripts/build.py → python scripts/check.py → npx vercel deploy --prod --yes
+bash scripts/deploy.sh      # build.py → check.py → vercel deploy --prod → stop if it failed → smoke.sh
 ```
 
-Smoke test after deploying:
+**A deploy isn't done until it's verified.** Vercel keeps the previous version live when a deploy fails, so the site still loads and looks fine. `deploy.sh` checks the CLI result, then `smoke.sh` confirms the live title matches the local `index.html`. To see the history:
 ```bash
-B=https://getresumestudio.com
-for p in / /app /privacy /terms /og.png; do curl -s -o /dev/null -w "$p %{http_code}\n" $B$p; done
-curl -s -X POST $B/api/ask -H "Content-Type: application/json" -H "Origin: $B" \
-  -d '{"prompt":"Act as a recruiter. Return JSON only: {\"title\":\"\"} for: SOC Analyst I, Splunk SIEM.","tier":"quick"}'
-# expect {"text":"{\"title\":\"SOC Analyst I\"}", ...}
+npx vercel ls resume-studio        # every deploy with Ready / Error
+```
+
+Smoke test any time (what each check means is in `scripts/smoke.sh`):
+```bash
+bash scripts/smoke.sh                     # live site
+bash scripts/smoke.sh https://<preview-url>   # a preview deploy
 ```
 
 Rollback: `npx vercel rollback` (or promote an earlier deployment in the dashboard).
@@ -61,6 +63,8 @@ Anthropic Console → Usage shows spend per day.
 | "Too many requests…" | Per-IP hourly limit reached | Wait, or raise `RATE_LIMIT_PER_HOUR` |
 | "Busy right now…" | Anthropic rate limit (429) | Retry; check Console limits |
 | LinkedIn shows an old preview | LinkedIn caches previews | Re-run https://www.linkedin.com/post-inspector/ |
+| Vercel email "deployments failed" / deploy shows `Command "npm run build" exited with 2` | A `build` script exists in `package.json`; Vercel runs it, but `scripts/` isn't uploaded | Keep the app build named `build:app`; redeploy |
+| Live site didn't change after a deploy | The deploy failed and Vercel kept the old version, or a cached copy | `npx vercel ls resume-studio`, then `bash scripts/smoke.sh`; hard refresh with Ctrl+F5 |
 
 ## Changing the app
 
@@ -69,6 +73,13 @@ Anthropic Console → Usage shows spend per day.
 3. Preview: `npx vercel dev` (needs `.env.local` with a key) or `npx serve .`
 4. `bash scripts/deploy.sh`
 5. Optionally republish `src/app.source.html` to the claude.ai artifact.
+
+## Incident log
+
+| Date (UTC) | What happened | Impact | Fix |
+|---|---|---|---|
+| 2026-12-05 | API key saved with a masked preview (`sk-ant-…──`) | AI buttons errored | Re-copied the real key with the Console's Copy button |
+| 2026-12-08/09 | Three deploys failed: `npm run build` ran an excluded script | None: the previous version stayed live; the redesign went live on the next deploy | Renamed to `build:app`; `deploy.sh` now verifies and smoke-tests |
 
 ## Changing the share image
 
