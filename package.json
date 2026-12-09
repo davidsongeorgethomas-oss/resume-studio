@@ -11,7 +11,7 @@
   "version": "1.0.0",
   "description": "Resume Studio: job-tailored, ATS-ready resumes built only from the candidate's real experience.",
   "scripts": {
-    "build": "python scripts/build.py",
+    "build:app": "python scripts/build.py",
     "check": "python scripts/check.py",
     "og": "python scripts/make_og.py",
     "dev": "vercel dev",

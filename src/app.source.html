@@ -1,31 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resume Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a friendly recruiter's desk in daylight: warm, clear, honest.
-   IDEA: a manila folder workspace: highlighter for what matches, red pen only for what's missing.
+/* VOICE: a calm, precise product tool, same system as the home page.
+   IDEA: the working app: the job on one side, the resume sheet on the other.
    PICTURE: the resume itself, a real letter-size sheet beside the interviewer.
-   COLOUR and TYPE: manila ground, white cards, ink #1b1f24, highlighter #ffe14a, red pen #d7263d, sage; Schibsted Grotesk + Inter.
+   COLOUR and TYPE: white and #f6f7f9, ink #0b0d12, hairlines #e6e8eb; green = matched, red = missing; Geist + Geist Mono.
    LAYOUT: light top bar with steps; working column beside the sheet; stacks below 900px. */
-:root{color-scheme:light dark;--bg:light-dark(#f4eddd,#17191c);--panel:light-dark(#faf6ec,#20252a);--card:light-dark(#fff,#262c32);--ink:light-dark(#1b1f24,#eef1f3);--mut:light-dark(#5b6068,#9aa5af);--line:light-dark(#e3dac6,#353d45);--red:light-dark(#d7263d,#ff6b7d);--hl:#ffe14a;--ok:light-dark(#2f7d4f,#4cc985);--warn:light-dark(#9a5b00,#f0a030)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#141619);--panel:light-dark(#fbfbfc,#1d2024);--card:light-dark(#fff,#22262b);--ink:light-dark(#0b0d12,#eef0f3);--mut:light-dark(#6b717c,#9aa1ab);--line:light-dark(#e6e8eb,#33383f);--red:light-dark(#c2321f,#ff7a6b);--hl:#fff1a6;--ok:light-dark(#16794c,#4cc985);--warn:light-dark(#9a5b00,#f0a030);--ease-out:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}::selection{background:#d9f0e3;color:#0b0d12}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.1;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Geist,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0;line-height:1.1;text-wrap:balance}
 button,select,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
-button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.red{background:var(--hl);color:#1b1f24;border-color:#1b1f24;font-weight:600;box-shadow:2px 2px 0 #1b1f24}button.red:hover{box-shadow:3px 3px 0 #1b1f24;transform:translate(-1px,-1px)}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;transition:transform 160ms var(--ease-out),background-color 160ms ease,border-color 160ms ease}button:active:not(:disabled){transform:scale(.97)}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.red{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:500;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(15,23,42,.2)}@media (hover:hover) and (pointer:fine){button.red:hover{background:light-dark(#23262d,#fff)}}
 button:disabled{opacity:.5;cursor:wait}
-:focus-visible{outline:3px solid #1b1f24;outline-offset:2px;box-shadow:0 0 0 6px var(--hl)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 textarea,input,select{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 textarea{resize:vertical}
 a{color:inherit}
 header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:12px max(4vw,16px);background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
-header h1{font-size:22px;font-weight:800}
+header h1{font-size:18px;font-weight:600;letter-spacing:-.02em}
 nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}nav button{background:transparent;color:var(--mut);border-color:transparent}nav button:hover{color:var(--ink)}
-nav button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;margin-right:6px}
-nav button[aria-selected=true]{background:var(--hl);border-color:#1b1f24;color:#1b1f24;font-weight:600}
+nav button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font:600 11px "Geist Mono",monospace;margin-right:7px}
+nav button[aria-selected=true]{background:var(--bg);border-color:var(--line);color:var(--ink);font-weight:500}nav button[aria-selected=true] b{background:var(--ink);border-color:var(--ink);color:var(--card)}
 .ctx{padding:10px max(4vw,16px);background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
 .ctx .kw{display:flex;flex-wrap:wrap;gap:5px}
 .chip{padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
@@ -33,9 +33,9 @@ nav button[aria-selected=true]{background:var(--hl);border-color:#1b1f24;color:#
 main{padding:20px max(4vw,16px) 48px;max-width:1500px;margin:auto}
 .view{display:none}.view.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
 .col{display:grid;gap:12px}
-.strip{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 20px -18px #4a3b1a55;padding:14px 16px}
+.strip{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.05);padding:14px 16px}
 .strip h3{font-size:16px;margin-bottom:8px}.strip h2{font-size:24px;margin-bottom:6px}
-.rule{border-left:4px solid var(--red)}
+.rule{background:light-dark(#fff8f7,#2a1f1e);border-color:light-dark(#f6d3ce,#5a2c27)}
 .chat{height:min(52vh,540px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px}
 .msg{max-width:92%;padding:10px 13px;border-radius:10px;white-space:pre-wrap;font-size:15px}
 .msg.ai{background:var(--panel);border:1px solid var(--line);align-self:flex-start}
@@ -60,7 +60,7 @@ main{padding:20px max(4vw,16px) 48px;max-width:1500px;margin:auto}
 .paper.t-cyber{font:11px/1.45 "Times New Roman",Times,serif}.t-cyber .p-name{text-transform:uppercase;font-size:1.85em}.t-cyber .p-con{color:#111}.t-cyber .p-h{border:0;text-decoration:underline;text-underline-offset:2px;font-size:1.12em;margin:1.25em 0 .4em}.t-cyber [data-p=summary]{text-align:justify}.t-cyber .p-top>span{font-style:italic;font-weight:400}.t-cyber .p-sub{justify-content:flex-start;gap:0;font-style:normal;font-weight:700}.t-cyber .p-sub>span:last-child:has(>[data-p]:not(:empty))::before{content:", "}
 .paper ul{margin:.2em 0 0;padding-left:1.25em}.paper li{margin:.1em 0}
 .score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
-.big{font:700 clamp(56px,9vw,96px)/1 "Inter Tight",sans-serif}.big small{font-size:.3em;color:var(--mut)}
+.big{font:600 clamp(52px,8vw,88px)/1 "Geist Mono",monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.big small{font-size:.3em;color:var(--mut)}
 .bars{display:grid;gap:7px}.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px}.bar b{text-align:right;font-weight:600}
 .list{margin:0;padding-left:1.2em}.list li{margin:.3em 0}
 .chk{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:6px;font-size:14px;margin:4px 0}.chk i{font-style:normal;font-weight:700}

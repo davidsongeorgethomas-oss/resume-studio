@@ -146,7 +146,7 @@ Set in Vercel → Project → Settings → Environment Variables (Production):
 
 | Command | What it does |
 |---|---|
-| `npm run build` / `python scripts/build.py` | Builds `app.html` from `src/app.source.html` |
+| `npm run build:app` / `python scripts/build.py` | Builds `app.html` from `src/app.source.html` |
 | `npm run check` / `python scripts/check.py` | Checks JS syntax (Node), committed keys, required files; warns on placeholders |
 | `npm run og` / `python scripts/make_og.py` | Re-renders `og.png` from `design/og-src.html` |
 | `npm run deploy` / `bash scripts/deploy.sh` | Build, check and deploy to production |

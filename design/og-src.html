@@ -1,43 +1,40 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-body{background:#f4eddd;font-family:Inter,sans-serif;color:#1b1f24;position:relative}
-.l{position:absolute;left:72px;top:64px;width:600px}
-.logo{display:flex;align-items:center;gap:14px;font:800 30px "Schibsted Grotesk"}
-h1{font:800 64px/1.02 "Schibsted Grotesk";letter-spacing:-.02em;margin:46px 0 22px}
-p{font:500 25px/1.4 Inter;color:#3d4249;margin:0}
-.pills{display:flex;gap:12px;margin-top:34px}
-.pill{font:600 20px Inter;background:#ffe14a;border:2px solid #1b1f24;border-radius:12px;padding:10px 18px;box-shadow:3px 3px 0 #1b1f24}
-.pill.o{background:#fff}
-.folder{position:absolute;right:46px;top:96px;width:450px;height:470px;background:#ebe1c9;border-radius:18px}
-.folder:before{content:"";position:absolute;top:-24px;left:34px;width:160px;height:34px;background:#ebe1c9;border-radius:12px 12px 0 0}
-.sheet{position:absolute;right:86px;top:58px;width:400px;height:480px;background:#fff;border-radius:6px;padding:30px 30px;transform:rotate(-2deg);box-shadow:0 22px 44px -20px #4a3b1a66;font:14px/1.5 "Times New Roman",serif}
-.n{font-weight:700;font-size:22px;text-align:center}.c{text-align:center;font-size:11px;color:#444;margin-bottom:6px}
-.h{font-weight:700;font-size:13px;text-decoration:underline;margin:14px 0 6px}
-.ln{height:8px;background:#eef0f2;border-radius:4px;margin:8px 0}
-ul{margin:4px 0 0;padding-left:16px}li{margin:4px 0}
-.m{background:#ffe14acc;padding:0 3px;border-radius:2px}.gap{color:#d7263d;font-weight:700;border:2px solid #d7263d;border-radius:40px;padding:0 5px}
-.sticky{position:absolute;right:330px;bottom:26px;width:190px;background:#fff6a8;padding:18px;transform:rotate(-4deg);box-shadow:0 16px 30px -14px #4a3b1a88;border-radius:2px 2px 12px 2px}
-.sticky b{display:block;font:800 56px/1 "Schibsted Grotesk"}.sticky small{font:600 15px Inter;color:#5b5420}
-.url{position:absolute;left:72px;bottom:44px;font:600 20px Inter;color:#5b6068}
+body{background:#fff;font-family:Geist,sans-serif;color:#0b0d12;position:relative}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0 46%,#f6f7f9 46%)}
+.l{position:absolute;left:72px;top:70px;width:500px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:26px;letter-spacing:-.02em}
+h1{font-weight:600;font-size:60px;line-height:1.02;letter-spacing:-.045em;margin:64px 0 22px}
+p{font-size:23px;line-height:1.45;color:#6b717c;margin:0}
+.t{position:absolute;left:72px;bottom:62px;display:flex;gap:22px;font-size:19px;color:#3c4049}
+.t span{display:flex;align-items:center;gap:8px}.t svg{width:18px;height:18px;color:#16794c}
+.f{position:absolute;left:620px;top:84px;width:520px;background:#fff;border:1px solid #e6e8eb;border-radius:18px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 24px 60px -24px rgba(15,23,42,.25);padding:26px}
+.job{font-weight:600;font-size:20px}.job small{display:block;font-weight:400;color:#6b717c;font-size:15px;margin-top:2px}
+.sc{display:flex;align-items:center;gap:20px;margin:18px 0;padding:16px;border:1px solid #e6e8eb;border-radius:14px}
+.sc b{font:600 56px/1 "Geist Mono";letter-spacing:-.04em}.sc b small{font-size:18px;color:#6b717c}
+.m{flex:1;color:#6b717c;font-size:15px}.m i{display:block;height:7px;border-radius:9px;background:#eff1f3;margin-top:8px;overflow:hidden}.m i:after{content:"";display:block;height:100%;width:78%;background:#16794c}
+.k{display:flex;align-items:center;gap:12px;height:38px;font-size:17px}.k em{margin-left:auto;font-style:normal;font-size:14px}
+.k .c{width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.ok .c{background:#16794c;color:#fff}.ok em{color:#16794c}.no .c{border:1.5px dashed #b9bfc7}.no em{color:#c2321f}
+.c svg{width:13px;height:13px}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="l">
- <div class="logo"><svg width="44" height="44" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1b1f24"/><rect x="9" y="6" width="14" height="20" rx="2" fill="#fff"/><rect x="11.5" y="10" width="9" height="2" rx="1" fill="#1b1f24"/><rect x="11" y="14" width="10" height="3.4" rx="1" fill="#ffe14a"/><rect x="11.5" y="19.5" width="6" height="2" rx="1" fill="#1b1f24"/></svg>Resume Studio</div>
- <h1>Get your resume past the software and in front of a person.</h1>
- <p>Tailored to the job. ATS-ready. Nothing invented.</p>
- <div class="pills"><span class="pill">Free</span><span class="pill o">No sign-up</span><span class="pill o">PDF + Word</span></div>
+ <div class="logo"><svg width="36" height="36" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b0d12"/><path d="M10 8h9l4 4v12H10z" fill="#fff"/><path d="M13 16h7M13 19.5h5" stroke="#0b0d12" stroke-width="1.6" stroke-linecap="round"/><path d="M13 12.5h3" stroke="#16794c" stroke-width="1.8" stroke-linecap="round"/></svg>Resume Studio</div>
+ <h1>ATS-ready resumes, without the fiction.</h1>
+ <p>Tailored to the job in the employer's words, using only your real experience.</p>
 </div>
-<div class="folder"></div>
-<div class="sheet">
- <div class="n">ALEX MORGAN</div><div class="c">Toronto, ON • alex@email.com • linkedin.com/in/alex</div>
- <div class="h">PROFESSIONAL SUMMARY</div><div class="ln"></div><div class="ln" style="width:85%"></div>
- <div class="h">EXPERIENCE</div><b>Security Operations Analyst</b>
- <ul><li>Triaged <span class="gap">[ADD METRIC]</span> alerts in <span class="m">Splunk</span></li><li>Wrote 6 <span class="m">incident response</span> playbooks</li><li>Tuned <span class="m">SIEM</span> rules to cut false positives</li></ul>
- <div class="h">SKILLS</div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div>
- <div class="h">EDUCATION</div><div class="ln" style="width:75%"></div>
+<div class="t"><span><svg><use href="#ck"/></svg>Free</span><span><svg><use href="#ck"/></svg>No sign-up</span><span><svg><use href="#ck"/></svg>PDF and Word</span></div>
+<div class="f">
+ <div class="job">SOC Analyst I<small>Northbridge Health · Example</small></div>
+ <div class="sc"><b>78<small>/100</small></b><div class="m">Match to this job<i></i></div></div>
+ <div class="k ok"><span class="c"><svg><use href="#ck"/></svg></span>Splunk<em>Matched</em></div>
+ <div class="k ok"><span class="c"><svg><use href="#ck"/></svg></span>SIEM<em>Matched</em></div>
+ <div class="k ok"><span class="c"><svg><use href="#ck"/></svg></span>Incident response<em>Matched</em></div>
+ <div class="k no"><span class="c"></span>CrowdStrike<em>Have you used it?</em></div>
+ <div class="k no"><span class="c"></span>Security+<em>Have you earned it?</em></div>
 </div>
-<div class="sticky"><small>Match to this job</small><b>78</b><small>1 metric to add</small></div>
-
 </body></html>

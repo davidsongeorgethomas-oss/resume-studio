@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 (2026-12-08)
+
+### Redesign
+- New clean, product-led design at Stripe/Linear craft, chosen by the owner from four previewed directions.
+- Geist and Geist Mono replace Schibsted Grotesk and Inter across the home page, app, legal pages and share image.
+- Colour carries meaning only: ink primary buttons, green = matched, red = missing, yellow = keyword highlight on resumes.
+- The hero is a faithful replica of the app: keywords resolve, the score counts to 78 and highlights sweep once on view. The finished state is the default.
+- "How it works" is an accessible tablist that swaps product panels; the truth rule is shown as a before/after diff; features are a two-column spec list.
+- Removed eyebrow labels, hard offset shadows, one-sided border bars, glyph icons and icon-card grids. Selection, caret, focus and scrollbar are themed.
+- New `og.png`. Added `DESIGN.md` (tokens and rules) and `docs/DESIGN-BRIEF.md`.
+
+### Fixes
+- `npm run build` renamed to `build:app` so Vercel doesn't try to run the excluded build script.
+
 ## 1.0.0 (2026-12-08)
 
 First public release at https://getresumestudio.com.
